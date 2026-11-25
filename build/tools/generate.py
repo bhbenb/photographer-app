@@ -56,8 +56,8 @@ with open(os.path.join(OUT, "03-contact-faq.html"), "w") as f:
     f.write(block(faq("general", DOMAIN + "/contact/"), "/contact/ ONLY. FAQ schema for the general FAQs."))
 
 for slug, p in PROJECTS.items():
-    url = f"{DOMAIN}/work/{slug}/"
-    v = {"@context": "https://schema.org", "@type": "VideoObject", "@id": url + "#video",
+    url = f"{DOMAIN}/music-videos/"
+    v = {"@context": "https://schema.org", "@type": "VideoObject", "@id": f"{url}#video-{slug}",
          "name": p["name"], "description": p["desc"],
          "thumbnailUrl": [f"https://i.ytimg.com/vi/{p['yt']}/maxresdefault.jpg"],
          "uploadDate": f"[{p['year']}-MM-DD: copy the exact date shown under the video on YouTube]",
@@ -72,15 +72,15 @@ for slug, p in PROJECTS.items():
     if p["views"]:
         v["interactionStatistic"] = {"@type": "InteractionCounter",
             "interactionType": {"@type": "WatchAction"}, "userInteractionCount": p["views"]}
-    with open(os.path.join(OUT, f"04-project-{slug}.html"), "w") as f:
-        f.write(block(v, f"/work/{slug}/ ONLY. VideoObject. Replace uploadDate with the real date, e.g. 2022-08-19. Update userInteractionCount now and then."))
+    with open(os.path.join(OUT, f"04-video-{slug}.html"), "w") as f:
+        f.write(block(v, f"Music Videos page (where this video is embedded). Move to /work/{slug}/ if you build project pages later. VideoObject. Replace uploadDate with the real date, e.g. 2022-08-19. Update userInteractionCount now and then."))
 
-corp = {"@context": "https://schema.org", "@type": "VideoObject", "@id": DOMAIN + "/work/[client-slug]-teleprompter-video/#video",
+corp = {"@context": "https://schema.org", "@type": "VideoObject", "@id": DOMAIN + "/corporate-teleprompter-videos/#video-client",
         "name": "[CLIENT] – Corporate Teleprompter Video", "description": "Presenter-led teleprompter video for [CLIENT], filmed by B2 Visuals in a green-screen studio in Sunninghill, Johannesburg.",
         "thumbnailUrl": ["[URL of your video still]"], "uploadDate": "[YYYY-MM-DD]", "embedUrl": "[LINK: YouTube embed URL https://www.youtube.com/embed/VIDEO_ID]",
         "productionCompany": {"@id": ORG_ID}, "genre": "Corporate video", "inLanguage": "en"}
-with open(os.path.join(OUT, "04-project-corporate-teleprompter.html"), "w") as f:
-    f.write(block(corp, "Corporate project page ONLY. Fill in once you have the link."))
+with open(os.path.join(OUT, "04-video-corporate-teleprompter.html"), "w") as f:
+    f.write(block(corp, "Corporate & Teleprompter page, once the [CLIENT] video is embedded there. Fill in the brackets."))
 
 # ---- fill FAQ markers in guide ----
 tpl_path = os.path.join(ROOT, "build", "BUILD-GUIDE.template.md")

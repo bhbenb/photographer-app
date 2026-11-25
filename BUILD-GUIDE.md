@@ -6,7 +6,7 @@ Hello Elementor + Elementor (free) + 5 free plugins. Follow it top to bottom.
 
 | File | What it is |
 |---|---|
-| `preview/index.html` | The clickable preview you approved (homepage + project page) |
+| `preview/index.html` | The clickable preview (corporate-first homepage + Corporate & Teleprompter service page) |
 | `build/b2-custom.css` | All custom CSS. One block, pasted once |
 | `build/snippets.html` | Two tiny scripts: header-on-scroll and row arrows |
 | `build/schema/*.html` | JSON-LD schema, one file per page, ready to paste |
@@ -46,6 +46,8 @@ I wrote copy from what you told me. Some lines make a promise you should check b
 4. Project stories for Krake, Nog Nie and the corporate video need one line on the idea and one result each.
 
 ### What you decided
+- **Corporate-first production company.** The site leads with business video (corporate & teleprompter, testimonials, social content). Music videos are a clear but secondary service for artists.
+- **Small portfolio for now.** No Work page or project pages yet; three music videos play in lightboxes. Part D5/D7 show how to add portfolio pages later.
 - **No prices** on the site. Every service page says what changes the price and sends people to the quote form.
 - **No turnaround promise.** The site says the delivery date is agreed in writing before the shoot, around the client's release or launch.
 - **Host: Xneelo / Afrihost**, so the caching plugin is WP Fastest Cache.
@@ -324,16 +326,14 @@ Go to **Appearance → Elementor Header & Footer Builder → Add New** (in newer
 
 | Custom Block name | Contains | Used on |
 |---|---|---|
-| `Cards – Featured` | Row container (`b2-row`) with the featured cards | Home, Work |
-| `Cards – Music` | Row with all music video cards | Home, Work, Music Videos, music project pages ("More Like This") |
-| `Cards – Corporate` | Row with corporate cards | Home, Work, Corporate, corporate project pages |
-| `Cards – Testimonials` | Row of Video widgets (`b2-video-card`) | Home, Work, Testimonial Videos |
-| `Cards – Social` | Row of tall cards | Home, Work, Social Content |
-| `Cards – Instagram` | Shortcode widget `[instagram-feed feed=1]` with class `b2-insta` | Home, Work, Social Content |
+| `Cards – Music` | Row (`b2-row`) of the three music videos (Video widgets with class `b2-video-card`, Lightbox ON) | Home ("For artists" panel), Music Videos |
+| `Cards – Instagram` | Shortcode widget `[instagram-feed feed=1]` with class `b2-insta` | Social Media Content (and Music Videos if you like) |
 | `Block – Testimonials` | Quote cards + Google reviews button | Home, all service pages |
-| `Block – Quote CTA` | The call-to-action band | Home, Work, About, service pages |
+| `Block – Quote CTA` | The call-to-action band | Home, About, service pages |
 
-On a page you add a **Shortcode** widget and paste the block's shortcode. Edit the block once and every page updates. When you add a new project, you add its card to the right `Cards – …` block, and it appears everywhere.
+Later, when you have more work to show, add `Cards – Corporate`, `Cards – Testimonials` and `Cards – Social` the same way (see "Later: portfolio pages" at the end of part D).
+
+On a page you add a **Shortcode** widget and paste the block's shortcode. Edit the block once and every page updates. When you add a new video, you add it to the right `Cards – …` block, and it appears everywhere.
 
 #### How to build one card (do it once, then duplicate)
 Inside the row container (`b2-row`, Direction **Row**, Wrap **No wrap**, Content Width **Full Width**, padding 0):
@@ -347,14 +347,14 @@ Inside the row container (`b2-row`, Direction **Row**, Wrap **No wrap**, Content
 
 **Card copy (paste as is)**
 
-| Card | Link | Title (H3) | Pill | Meta | Image alt text |
+| Card | Link (once project pages exist) | Title (H3) | Pill | Meta | Image alt text |
 |---|---|---|---|---|---|
 | Vuur En Vlam | `/work/van-west-vuur-en-vlam/` | `<small>Van West</small>Vuur En Vlam` | `370K+ views` | `<strong>Music Video</strong> · 2022 · 370K+ views` | Van West performing in the Vuur En Vlam music video |
 | Krake | `/work/van-west-krake/` | `<small>Van West</small>Krake` | none | `<strong>Music Video</strong> · 2023 · Directed by Ben` | Scene from Van West's Krake music video |
 | Nog Nie | `/work/jan-mattys-nog-nie/` | `<small>Jan Mattys</small>Nog Nie` | `New` | `<strong>Music Video</strong> · 2026` | Jan Mattys at Greensleeves Medieval Kingdom in the Nog Nie music video |
 | Corporate | `/work/[client-slug]-teleprompter-video/` | `<small>[Client]</small>Teleprompter Video` | none | `<strong>Corporate</strong> · Studio, Sunninghill` | Presenter in a green-screen studio in Sunninghill, Johannesburg |
 
-Featured row order: Vuur En Vlam, Nog Nie, Corporate, Krake. Music row: Nog Nie, Krake, Vuur En Vlam (newest first). Only publish real cards; add more as you finish projects.
+Order: Nog Nie, Krake, Vuur En Vlam (newest first). **For now** (no project pages yet) build these as **Video widgets** with class `b2-video-card` (Image Overlay = your still, Lightbox ON, Lazy Load ON, Privacy Mode ON) so they play in place. The linked-card build above is for later, when each video gets its own page. Only publish real videos.
 
 Write alt text that describes what's on screen. Adjust the examples above to match your actual stills.
 
@@ -364,7 +364,8 @@ Write alt text that describes what's on screen. Adjust the examples above to mat
 **Appearance → Elementor Header & Footer Builder → Add New** → Title `Header` → Type of Template **Header** → Display On **Entire Website** → Publish → **Edit with Elementor**.
 
 First create your menu: **Appearance → Menus** → new menu `Main`, add pages in this order, with these Navigation Labels:
-`Music Videos` · `Corporate` (→ /corporate-teleprompter-videos/) · `Testimonials` (→ /testimonial-videos/) · `Social Content` · `Work` · `About` · `Contact`.
+`Corporate & Teleprompter` (→ /corporate-teleprompter-videos/) · `Testimonials` (→ /testimonial-videos/) · `Social Content` · `Music Videos` · `About` · `Contact`.
+Business services come first; music videos stay in the menu for artists. No Work page for now.
 
 Build:
 1. **Container**: Full Width, Direction **Row**, Justify **Space Between**, Align **Center**, Gap 24px, Min height 72px, Padding 14px top/bottom. Classes: `b2-header b2-section`. No background (the CSS handles it).
@@ -388,8 +389,8 @@ Add New → `Footer` → Type **Footer** → Entire Website → Edit with Elemen
        ```
      - Text Editor, class `b2-photo-link`: `<a href="[PHOTOGRAPHY SITE URL]" target="_blank" rel="noopener">Need photos too? →</a>`
    - **Column 2**: Heading H3 `Services` (style it small: 14px, uppercase, letter spacing 1.5px). Icon List (no icons), each item linked:
-     `Music videos` → /music-videos/ · `Corporate & teleprompter videos` → /corporate-teleprompter-videos/ · `Testimonial videos` → /testimonial-videos/ · `Social media content` → /social-media-content/
-   - **Column 3**: H3 `Explore`. Icon List: `Work` → /work/ · `About Ben` → /about/ · `Get a quote` → /contact/ · `Privacy policy` → /privacy-policy/
+     `Corporate & teleprompter videos` → /corporate-teleprompter-videos/ · `Testimonial videos` → /testimonial-videos/ · `Social media content` → /social-media-content/ · `Music videos` → /music-videos/
+   - **Column 3**: H3 `Company`. Icon List: `About Ben` → /about/ · `Get a quote` → /contact/ · `Instagram` → https://www.instagram.com/b.2.visuals/ · `Privacy policy` → /privacy-policy/
    - **Column 4**: H3 `Areas we film`. Text Editor:
      `Johannesburg · Sandton · Randburg<br>Roodepoort · Krugersdorp<br>Midrand · Pretoria<br>Anywhere in South Africa`
 3. Bottom row container (Row, Space Between, border-top 1px `rgba(243,241,236,.12)`, padding-top 20px, margin-top 36px):
@@ -405,112 +406,121 @@ Add New → `Footer` → Type **Footer** → Entire Website → Edit with Elemen
 
 ---
 
-### D3. Home
-**SEO** (Rank Math box in the editor or in the WordPress page screen; see the table in D10)
-- Slug: *(homepage, no slug)* · Focus keyword: `video production company Johannesburg`
+### D3. Home (corporate-first)
+**SEO:** no slug (homepage) · Focus keyword: `video production company Johannesburg` · Secondary: `corporate video production Johannesburg`
 
-Build top to bottom:
+The homepage sells the **production company and its services**. Portfolio stays small for now: one mini row of music videos inside the "For artists" panel.
 
-**1. Hero** — Container, classes `b2-hero b2-section`
+**1. Hero**: Container, classes `b2-hero b2-section`
 - Content Width Full Width. Direction **Column**. Justify **End**. Min Height **88 vh** desktop, **80 vh** tablet, **600 px** mobile. Padding 140px top, 72px bottom.
-- Style → Background → **Video**: Video Link = URL of your `b2-showreel-hero.mp4` from the Media Library. Play Once OFF. **Play On Mobile OFF** (phones get the poster, much faster). Background Fallback: your hero poster WebP.
+- Style → Background → **Video**: Video Link = URL of your `b2-showreel-hero.mp4` from the Media Library. Play Once OFF. **Play On Mobile OFF** (phones get the poster, much faster). Background Fallback: your hero poster WebP. Choose a calm, corporate-looking clip for the first seconds (a presenter, a studio, an office), not the music videos.
 - Inner Container: Width **760px** (100% on mobile), Direction Column, Gap 18px. Widgets:
-  - Heading, HTML tag **span**, class `b2-badge`: `Featured reel`
+  - Heading, HTML tag **span**, class `b2-badge`: `Video production company`
   - Heading, HTML tag **H1**, class `b2-h1`:
     ```html
-    <span class="b2-kicker">Video production company in Johannesburg</span>Made to be <em>watched.</em>
+    <span class="b2-kicker">Corporate video production in Johannesburg</span>Look as established <em>as you are.</em>
     ```
   - Text Editor, class `b2-synopsis` (20px desktop / 17px mobile, color `#D9DEE8`):
-    `Music videos that look like a major release. Business videos that make you the obvious choice. Filmed anywhere in South Africa.`
+    `Corporate, teleprompter, testimonial and social media videos that build trust, win clients and set you apart from competitors. Filmed in a studio or at your premises, anywhere in South Africa.`
   - Text Editor, class `b2-tags`:
-    `Music Videos · Corporate & Teleprompter · Testimonials · <strong>370K+ views on one release</strong>`
+    `Corporate & Teleprompter · Testimonials · Social Content · Music Videos`
   - Container, Direction Row, Wrap, Gap 12px:
-    - **Video** widget, class `b2-play-btn`: Source YouTube, Link `[SHOWREEL YOUTUBE LINK]` (until you have one, use `https://youtu.be/T99gpP8RGJE`). Image Overlay **ON** (any image, e.g. the poster). **Lightbox ON**. Play Icon ON. Lazy Load ON. Privacy Mode ON.
-    - **Button**, class `b2-btn-ghost`: `Get a quote` → `/contact/`
-  - *If the Play pill doesn't look right in your Elementor version:* swap it for a normal Button (class `b2-btn-light`, text `▶ Play`) linking to `#reel`, and put a full-width Video widget (Image Overlay + Lazy Load) with CSS ID `reel` below the hero. Same result, one extra scroll.
+    - **Button** `Get a quote` → `/contact/`
+    - **Video** widget, class `b2-play-btn`: Source YouTube, Link `[SHOWREEL YOUTUBE LINK]`. Image Overlay **ON** (the poster). **Lightbox ON**. Play Icon ON. Lazy Load ON. Privacy Mode ON. (The CSS label says "Play". To make it say "Watch the showreel", change `content:"Play"` in section 5 of the CSS.)
+  - *If the Play pill doesn't look right in your Elementor version:* use a normal Button (class `b2-btn-ghost`, text `▶ Watch the showreel`) linking to `#reel`, and put a full-width Video widget (Image Overlay + Lazy Load) with CSS ID `reel` further down the page.
 
-**2. Trust strip** — Container `b2-section`, padding 0 top. **Icon List**, Layout **Inline**, icon: circle (fas fa-circle, 8px, color Primary). Text color Muted, 15px, bold:
-- `370,000+ YouTube views on Vuur En Vlam`
-- `Shoots anywhere in South Africa`
-- `Studio or location, sorted for you`
+**2. Trust strip + client logos**: Container `b2-section`, padding-top 0.
+- **Icon List**, Layout **Inline**, icon fas fa-circle 8px, color Primary, text Muted 15px bold: `One team from brief to final edit` · `Studio or your premises` · `Anywhere in South Africa`
+- Container (Row, wrap, gap 14px, align center): Heading span `b2-eyebrow` `Trusted by` + up to 6 **Image** widgets with client logos (white or grey versions, height 36px, opacity 70%). Alt text = company name. Only add logos you have permission to show. Leave this whole strip out until you have at least three.
 
-**3. Rows** — For each row, add one wrapping Container (Full Width, Direction Column, gap 0, **padding 0**, no `b2-section` class) holding two things:
-- **Row head**: a Container with classes `b2-row-head b2-section` (Direction Row). Left: a small Container with the Heading H2 (26px) and a Text Editor (15px, Muted). Right: a Heading, HTML tag span, class `b2-see-all`, with its link.
-- **Cards**: a **Shortcode** widget with the custom block's shortcode. (The `b2-row` inside the block brings its own gutter, which is why the wrapper has no padding.)
+**3. What we make**: Container `b2-section`.
+- H2 `What we make` · Text (Muted): `Four kinds of video. One team that handles everything, from the brief to the final file.`
+- **Grid** container: 4 columns desktop, 2 tablet, 1 mobile, gap 16px. Four **card** containers, each class `b2-panel`, **HTML Tag: a** with its link, padding 0, Direction Column. Inside each: Image (1280×720 still, class `b2-thumb`, radius 0 at the bottom) → Heading span `b2-card-pill` (the label) → Container (padding 4px 22px 24px, gap 10px) with H3 + Text (15px Muted) + Heading span `b2-see-all` (the "Explore" line).
 
-| H2 | Sub line | "See all" link | Shortcode |
-|---|---|---|---|
-| `Featured` | `Start here.` | none | Cards – Featured |
-| `Music Videos` | `Music video production for South African artists.` | `See all music videos ›` → /music-videos/ | Cards – Music |
-| `Corporate & Teleprompter` | `Look as established as you are.` | `See corporate videos ›` → /corporate-teleprompter-videos/ | Cards – Corporate |
-| `Client Testimonials` | `Your customers, telling your story for you.` | `See testimonial videos ›` → /testimonial-videos/ | Cards – Testimonials |
-| `Social Content` | `Scroll-stopping content, every week.` | `See social content ›` → /social-media-content/ | Cards – Social |
-| `Latest from Instagram` | `Updates itself every time you post.` | `Follow @b.2.visuals ›` → https://www.instagram.com/b.2.visuals/ (new tab) | Cards – Instagram |
+| Label | H3 | Text | Explore line | Link |
+|---|---|---|---|---|
+| `Most requested` | `Corporate & Teleprompter` | `CEO messages, training, explainers and presenter-led studio videos. Your people come across confident and natural, without memorising a line.` | `Explore corporate videos ›` | /corporate-teleprompter-videos/ |
+| `Build trust` | `Testimonial Videos` | `Real customers telling their story on camera, so prospects trust you faster and buy sooner. For your website, ads and social media.` | `Explore testimonial videos ›` | /testimonial-videos/ |
+| `Stay visible` | `Social Media Content` | `A steady flow of professional video, so your brand stays visible and grows its following and enquiries.` | `Explore social content ›` | /social-media-content/ |
+| `For artists` | `Music Videos` | `A big-release look for your song, made to stand out on YouTube, Instagram and TikTok, with vertical cut-downs included.` | `Explore music videos ›` | /music-videos/ |
 
-Gap between rows: 44px.
+Give the first card a gold border (Border: Solid 1px `rgba(209,173,42,.45)`) so it reads as the main service.
 
-> **Cards – Testimonials** block: a `b2-row` container holding **Video** widgets, each with class `b2-video-card`: Source YouTube (or self-hosted), Image Overlay ON with a 1280×720 still of the client, **Lightbox ON**, Lazy Load ON, Privacy Mode ON. Put the client's name in the still's alt text.
-> **Cards – Social** block: same as normal cards but with classes `b2-card b2-card--tall` and 800×1000 images. Link each to the post on Instagram/TikTok, or to `/social-media-content/`.
+**4. What video does for your business**: Container `b2-section`.
+- H2 `What video does for your business` · Text: `People decide who to trust before they ever call you. Video is how you win that moment.`
+- Grid 4 / 2 / 1 columns, gap 16px. Four **Icon Box** widgets, class `b2-panel`, padding 22px, icon Primary 30px, title tag H3, left aligned:
+  1. fas fa-shield-alt · `Builds trust faster` · `A professional video tells people you're established before they've spoken to you.`
+  2. fas fa-chart-line · `Brings in more enquiries` · `Video on your website, LinkedIn and ads turns visitors into conversations.`
+  3. fas fa-trophy · `Sets you apart` · `Many competitors still rely on text and stock photos. Video makes you the one people remember.`
+  4. fas fa-clock · `Saves your team time` · `Record training and onboarding once. Use it with every new hire.`
 
-**4. Who we help** — Container `b2-section`. Inner **Grid** container: 2 columns (1 on mobile), gap 18px. Two containers, each class `b2-panel`, padding 32px, Direction Column, gap 14px:
+**5. Videos we make for businesses**: Container `b2-section`.
+- H2 `Videos we make for businesses`
+- Grid 3 / 2 / 1 columns, gap 14px. Six **Icon Box** widgets, class `b2-panel`, Icon Position **Left**, padding 20px, title H3 18px:
+  1. fas fa-user-tie · `CEO & leadership messages` · `Announcements, results and strategy, delivered with confidence.`
+  2. fas fa-book-open · `Training & onboarding` · `Clear, consistent training your team can watch any time.`
+  3. fas fa-question-circle · `Product & service explainers` · `Show customers what you do and why it matters, in two minutes.`
+  4. fas fa-desktop · `Presenter-led studio videos` · `Teleprompter and green screen, for a polished, on-brand look.`
+  5. fas fa-comment-alt · `Client testimonials` · `Happy customers telling prospects why they chose you.`
+  6. fas fa-mobile-alt · `Social & LinkedIn content` · `Short videos that keep your brand in front of the right people.`
 
-*Panel 1*
-- Heading span `b2-eyebrow`: `For artists`
-- H2: `A video that makes your release feel big.`
-- Icon List (icon: fas fa-check-circle, color Primary):
-  - `Looks like it had a label budget behind it`
-  - `Built to hold attention on YouTube, Instagram and TikTok`
-  - `Vertical cut-downs included, so you can promote for weeks`
-  - `A clear price up front. No surprises after the shoot.`
-- Text Editor (italic, color Primary): `<p lang="af"><em>Afrikaanse musiek verdien 'n video wat net so hard slaan.</em></p>`
-- Two Buttons, class `b2-chip`: `Music videos` → /music-videos/ · `Social content` → /social-media-content/
+**6. Teleprompter feature**: Container `b2-section`; inner container class `b2-cta` (reuses the navy band), Grid 2 columns (1 on mobile), gap 40px, padding 48px (24px mobile), align center.
+- Left: Heading span `b2-badge` `Teleprompter videos` · H2 `No memorising. No awkward takes.` · Text: `Your script scrolls on a screen in front of the camera, at your pace. You look straight at your viewer and speak naturally, and we guide every take. Most people are comfortable after the first few minutes.` · Button `b2-btn-ghost` `How teleprompter videos work` → /corporate-teleprompter-videos/
+- Right: Image: a still of a presenter in the studio (16:10, radius 14px). Alt: `Presenter recording a teleprompter video in a Johannesburg studio`.
 
-*Panel 2*
-- `b2-eyebrow`: `For businesses`
-- H2: `Look like the company people trust first.`
-- Icon List:
-  - `Your team comes across confident and natural on camera`
-  - `No memorising lines: you read from the teleprompter`
-  - `Real clients telling prospects why they chose you`
-  - `Content that keeps your brand visible every week`
-- Chips: `Corporate & teleprompter` → /corporate-teleprompter-videos/ · `Testimonial videos` → /testimonial-videos/
+**7. Why work with B2 Visuals**: Container `b2-section`.
+- H2 `Why work with B2 Visuals` · Text: `You get a finished video, not a list of things to organise.`
+- Grid 4 / 2 / 1, four Icon Boxes (`b2-panel`, H3):
+  1. fas fa-users · `One team, start to finish` · `Brief, planning, shoot day and edit, handled by one team. No juggling suppliers.`
+  2. fas fa-briefcase · `We bring everything` · `Everything the shoot needs comes with us. Your team only needs to show up.`
+  3. fas fa-receipt · `A clear quote` · `Location, studio and travel are itemised before you book. Easy to get signed off.`
+  4. fas fa-map-marker-alt · `Anywhere in SA` · `Based in Johannesburg. At your office, on location, or in a studio in your city.`
 
-**5. How it works** — Container `b2-section`.
+**8. How it works**: Container `b2-section`.
 - H2 `How it works` · Text (Muted): `Four steps. You always know what happens next and what it costs.`
-- Grid container, class `b2-steps`: 4 columns desktop, 2 tablet, 1 mobile, gap 16px. Four containers, class `b2-step`, padding 22px, Direction Column, gap 8px. In each: H3 + Text Editor (15px, Muted).
-  1. `Tell us what you're making` — `Send your song, your idea or your brief by WhatsApp or the quote form.`
-  2. `Get a clear quote` — `Location, studio and travel are itemised, so you see exactly what you pay for.`
-  3. `Shoot day` — `We bring everything the shoot needs. You show up and perform, or read from the teleprompter.`
-  4. `Ready to post` — `You get the finished video, plus vertical versions for Reels, TikTok and Shorts, on the date we agree before the shoot.`
+- Grid container, class `b2-steps`: 4 / 2 / 1 columns, gap 16px. Four containers, class `b2-step`, padding 22px, Direction Column, gap 8px, each with H3 + Text (15px, Muted):
+  1. `Share your brief` · `Tell us who the video is for and what it must achieve, by WhatsApp or the quote form.`
+  2. `Get a clear quote` · `Location, studio and travel are itemised, so it's easy to approve.`
+  3. `Shoot day` · `We bring everything the shoot needs. Your people read from the teleprompter, or simply talk.`
+  4. `Ready to use` · `You get your finished video in every format you need, on the date agreed before the shoot.`
 
-**6. Testimonials** — Shortcode: `Block – Testimonials`. Build that block like this:
-- H2 `What our clients say` · Text: `Artists and businesses, in their own words.`
-- Grid container: 4 columns (2 tablet, 1 mobile), gap 16px. Four **Testimonial** widgets, class `b2-quote`, padding 24px. Image position: Aside. Alignment: Left. Content 16px Text color. Name 15px bold. Job 14px Muted.
-  - Content: `[TESTIMONIAL 1]` · Name: `[Name]` · Title: `Artist · [Song title]`
-  - Content: `[TESTIMONIAL 2]` · Name: `[Name]` · Title: `Marketing Manager · [Company]`
-  - Content: `[TESTIMONIAL 3]` · Name: `[Name]` · Title: `Manager · [Artist]`
-  - Content: `[TESTIMONIAL 4]` · Name: `[Name]` · Title: `Founder · [Company]`
-- Container (Row, gap 12px, align center): Button `b2-btn-ghost`: `Read our Google reviews` → `[GOOGLE REVIEWS LINK]` (new tab) + Text (Muted, 15px): `Real reviews, straight from Google.`
-- **No star ratings.** Don't add a Star Rating widget, and don't add review schema for your own testimonials. Google ignores or penalises self-serving review stars.
+**9. Testimonials**: Shortcode `Block – Testimonials`. Build that block like this:
+- H2 `What our clients say` · Text: `In their own words.`
+- Grid 4 / 2 / 1, gap 16px. Four **Testimonial** widgets, class `b2-quote`, padding 24px, Image position Aside, Left aligned. Put business clients first:
+  - `[TESTIMONIAL 1]` · `[Name]` · `Marketing Manager · [Company]`
+  - `[TESTIMONIAL 2]` · `[Name]` · `CEO · [Company]`
+  - `[TESTIMONIAL 3]` · `[Name]` · `HR Manager · [Company]`
+  - `[TESTIMONIAL 4]` · `[Name]` · `Artist · [Song title]`
+- Container (Row, gap 12px): Button `b2-btn-ghost` `Read our Google reviews` → `[GOOGLE REVIEWS LINK]` (new tab) + Text (Muted 15px): `Real reviews, straight from Google.`
+- **No star ratings**, and no review schema for your own testimonials.
 
-> Tips for the testimonial text: ask clients for 2–3 sentences that name a result (views, bookings, enquiries) and one line about how the shoot felt. Get written permission to publish their name, photo and words.
+> Ask business clients for 2–3 sentences that name a result (more enquiries, a smoother launch, time saved) and one line about how being on camera felt. Get written permission to use their name, photo, company and logo.
 
-**7. About strip** — Container `b2-section`. Inner container (Row; Column on mobile), class `b2-panel`, padding 28px, gap 28px, align center:
-- Image: Ben portrait, 110×110, border radius 50%, border 3px Primary. Alt: `Ben Badenhorst, director at B2 Visuals`
-- Text Editor:
-  `<strong>B2 Visuals</strong> is a video production company in Johannesburg, run by director Ben Badenhorst. You get music videos, corporate and teleprompter videos, testimonial videos and social media content, filmed on location or in a studio anywhere in South Africa. <a href="/about/">Meet Ben</a>`
+**10. For artists** (the only portfolio on the home page): Container `b2-section`; inner container `b2-panel`, Grid 2 columns (1fr 1.4fr; 1 on mobile), gap 28px, padding 32px.
+- Left: Heading span `b2-eyebrow` `For artists` · H2 `Music videos that make your release feel big.` · Text: `Big-release look, made for YouTube, Instagram and TikTok, with vertical cut-downs to promote it. Our work for Van West passed 370,000 YouTube views.` · Text (italic, Primary): `<p lang="af"><em>Afrikaanse musiek verdien 'n video wat net so hard slaan.</em></p>` · Button `b2-chip` `Music videos` → /music-videos/
+- Right: Shortcode `Cards – Music` (the three music videos; see the card table above. While there are no project pages, use **Video widgets with class `b2-video-card`** (Image Overlay + Lightbox) instead of linked cards, so they play in place.)
 
-**8. Quote CTA** — Shortcode: `Block – Quote CTA`. Build that block:
+**11. Areas served**: Container `b2-section`; inner container `b2-panel`, padding 28px.
+- H2 (30px): `Video production in Johannesburg and across South Africa`
+- Text: `<strong>B2 Visuals</strong> is a video production company in Johannesburg, run by director Ben Badenhorst. We film across Gauteng and travel anywhere in South Africa: at your office, on location, or in a studio in the city that suits you. <a href="/about/">Meet Ben</a>`
+- Buttons, class `b2-chip`, no link (or Icon List inline): `Johannesburg` · `Sandton` · `Randburg` · `Roodepoort` · `Krugersdorp` · `Midrand` · `Pretoria` · `Anywhere in South Africa`
+
+**12. Quote CTA**: Shortcode `Block – Quote CTA`. Build that block:
 - Container `b2-section`; inner container class `b2-cta`, padding 64px (32px mobile), Direction Column, gap 16px.
-- H2: `Got a release or a launch coming up?`
-- Text (color `#D9DEE8`): `Tell us what you're making and where. You'll get a clear quote with location, studio and travel spelled out.`
+- H2: `Ready to look as established as you are?`
+- Text (color `#D9DEE8`): `Tell us what the video is for and where you'd like to film. You'll get a clear quote with location, studio and travel spelled out.`
 - Buttons: `Get a quote` → /contact/ · `WhatsApp us` (class `b2-btn-ghost`) → `https://wa.me/[NUMBER]?text=Hi%20Ben%2C%20I%27d%20like%20a%20quote%20for%20a%20video.`
 
-**9. Schema** — **HTML** widget at the very bottom: paste `build/schema/01-home-localbusiness.html`.
+**13. Schema**: **HTML** widget at the very bottom: paste `build/schema/01-home-localbusiness.html`.
+
+> The "Latest from Instagram" row now lives on the Social Media Content page, not the home page.
 
 ---
 
-### D4. Service page: Music Videos (build this one fully, then copy it)
+### D4. Service page template (built here on Music Videos, then copied)
+You can build the template on any service page; Corporate is your main one, so feel free to build it first using the D6 copy and this structure. The preview shows the Corporate version.
+
+#### Music Videos
 - **Slug:** `music-videos` · **Focus keyword:** `music video production South Africa` · Secondary: `music videographer Gauteng`, `Afrikaans music videos`
 
 **1. Hero** — same build as the home hero (`b2-hero b2-section`), min height **72vh** desktop / 560px mobile. Background: a short music-video loop (same compression rules), or just a still (faster).
@@ -534,7 +544,7 @@ Gap between rows: 44px.
 
 **3. The work** — row head H2 `Music videos we've made` + Shortcode `Cards – Music`.
 Below it, Text Editor (`b2-section`, max width 720px):
-`Looking for a music videographer in Gauteng? Ben Badenhorst shot and edited Van West's <a href="/work/van-west-vuur-en-vlam/">Vuur En Vlam</a>, which passed 370,000 views on YouTube. The band came back for their next release, <a href="/work/van-west-krake/">Krake</a>, with Ben directing. In 2026 he filmed and edited Jan Mattys' <a href="/work/jan-mattys-nog-nie/">Nog Nie</a> at Greensleeves Medieval Kingdom.`
+`Looking for a music videographer in Gauteng? Ben Badenhorst shot and edited Van West's Vuur En Vlam, which passed 370,000 views on YouTube. The band came back for their next release, Krake, with Ben directing. In 2026 he filmed and edited Jan Mattys' Nog Nie at Greensleeves Medieval Kingdom.`
 
 **4. How it works** — H2 `How your music video comes together` + `b2-steps` grid:
 1. `Send your song` — `Share the track, your release date and any ideas. Rough ideas are fine.`
@@ -576,13 +586,16 @@ A: Yes. Afrikaans music videos are a big part of our work, including Van West's 
 `Promoting a release? Pair your video with <a href="/social-media-content/">social media content</a> for the weeks around release day. Running a business too? See <a href="/corporate-teleprompter-videos/">corporate videos</a>.`
 Then Shortcode `Block – Quote CTA`.
 
-**9. Schema** — HTML widget: paste `build/schema/02-service-music-videos.html`.
+**9. Schema** — HTML widget: paste `build/schema/02-service-music-videos.html` **and** the three music VideoObject files (`04-video-*.html`), since those videos are embedded on this page.
 
 **Save it as a template:** click the ▲ arrow next to **Publish/Update** → **Save as Template** → name `Service page`. You'll insert it into the other three service pages and change the words.
 
 ---
 
-### D5. Project page template (build on Vuur En Vlam, then reuse)
+### D5. Later: portfolio pages (skip for now)
+You decided to lead with the company and keep the portfolio small, so **don't build project pages or a Work page yet**. When you have 6+ strong videos, come back to this section: it gives you a streaming-style title page per video, built from one saved template, with its own VideoObject schema. Until then the videos play in lightboxes on the service pages.
+
+#### Project page template (build on Vuur En Vlam, then reuse)
 Create the parent page first: **Pages → Add New → `Work`** (slug `work`), publish (you'll build it in D7).
 Then **Pages → Add New → `Van West – Vuur En Vlam`**. In the right sidebar, **Page Attributes → Parent: Work**. Slug: `van-west-vuur-en-vlam`. URL becomes `/work/van-west-vuur-en-vlam/`.
 
@@ -630,7 +643,7 @@ Then **Pages → Add New → `Van West – Vuur En Vlam`**. In the right sidebar
 - Text: `Send your song and your release date. You'll get a clear quote, with location, studio and travel spelled out.`
 - Buttons: `Get a quote` → /contact/ · `WhatsApp us` (`b2-btn-ghost`) → wa.me link
 
-**6. Schema** — HTML widget: paste `build/schema/04-project-van-west-vuur-en-vlam.html`.
+**6. Schema** — HTML widget: paste `build/schema/04-video-van-west-vuur-en-vlam.html`.
 
 **Save as template** → name `Project page`.
 
@@ -650,7 +663,7 @@ Then **Pages → Add New → `Van West – Vuur En Vlam`**. In the right sidebar
 - Chips: `Music video` · `Afrikaans`
 - Watch H2: `Watch Krake` · Video: `https://youtu.be/t8Ipkj02IqM`
 - CTA H2: `Ready for a video your fans replay?` · Text: `Send your song and your release date. You'll get a clear quote with no surprises.`
-- Schema: `04-project-van-west-krake.html`
+- Schema: `04-video-van-west-krake.html`
 
 **Jan Mattys – Nog Nie** · slug `jan-mattys-nog-nie`
 - H1: `<span class="b2-kicker">Jan Mattys · Music Video</span>Nog Nie`
@@ -663,7 +676,7 @@ Then **Pages → Add New → `Van West – Vuur En Vlam`**. In the right sidebar
 - Chips: `Music video` · `Afrikaans` · `Location shoot`
 - Watch H2: `Watch Nog Nie` · Video: `https://youtu.be/aSi14iEmq3Q`
 - CTA H2: `Have a location in mind? Or need one found?` · Text: `Tell us the feeling you're after. We'll suggest places that fit your budget.`
-- Schema: `04-project-jan-mattys-nog-nie.html`
+- Schema: `04-video-jan-mattys-nog-nie.html`
 
 **[CLIENT] – Teleprompter Video** · slug `[client-name]-teleprompter-video`
 - H1: `<span class="b2-kicker">[CLIENT] · Corporate Video</span>Teleprompter Video`
@@ -676,7 +689,7 @@ Then **Pages → Add New → `Van West – Vuur En Vlam`**. In the right sidebar
 - Chips: `Corporate video` · `Teleprompter` · `Studio`
 - More Like This: Shortcode `Cards – Corporate`
 - CTA H2: `Need your team to look this good on camera?` · Text: `Tell us what the video is for. You'll get a quote with the studio included.`
-- Schema: `04-project-corporate-teleprompter.html` (fill in once you have the link)
+- Schema: `04-video-corporate-teleprompter.html` (fill in once you have the link)
 
 ---
 
@@ -688,7 +701,7 @@ Pages → Add New → Edit with Elementor → **My Templates → Service page �
 - `b2-badge`: `Corporate & teleprompter`
 - H1:
   ```html
-  <span class="b2-kicker">Corporate video production in Johannesburg</span>Look as established as <em>you are.</em>
+  <span class="b2-kicker">Corporate video production in Johannesburg</span>Confident on camera. <em>Every time.</em>
   ```
 - Synopsis: `CEO messages, training videos, explainers and presenter-led studio videos. Your people come across confident and natural, and nobody memorises a line.`
 - Tags: `Teleprompter · Studio or on-site · <strong>Johannesburg & all of SA</strong>`
@@ -703,7 +716,7 @@ Pages → Add New → Edit with Elementor → **My Templates → Service page �
   - Text: `A teleprompter video is a video where the presenter reads their script from a screen in front of the camera, so they look straight at the viewer without memorising a word. It's how CEO messages, training videos and explainers end up sounding natural and confident.`
   - Text: `Teleprompter video production in Johannesburg works for:`
   - Icon List (check icons): `CEO and leadership messages` · `Training and onboarding videos` · `Product and service explainers` · `Presenter-led studio videos, including green screen`
-- **Work** H2: `Corporate videos we've made` · Shortcode `Cards – Corporate` · Text under it: `We've filmed presenter-led teleprompter videos in a green-screen studio in Sunninghill. <a href="/work/[client-slug]-teleprompter-video/">See the [CLIENT] video</a>.`
+- **Teleprompter section** above replaces a portfolio row. When the [CLIENT] video is approved for public use, add H2 `See an example` + one **Video** widget (Image Overlay, Lightbox OFF, Lazy Load ON) and the text: `A presenter-led teleprompter video we filmed for [CLIENT] in a green-screen studio in Sunninghill.` Until then, skip it.
 - **How it works** H2: `How your corporate video comes together`
   1. `Share your brief` — `Tell us who the video is for and what it must achieve.`
   2. `Script and plan` — `Send your key points. We help shape them into a script that sounds like you [CONFIRM], and book the studio or plan your office shoot.`
@@ -748,7 +761,7 @@ A: You get a firm delivery date in writing before the shoot, planned around your
   2. fas fa-bolt · `Faster decisions` — `Prospects see someone like them succeed with you, so they arrive ready to talk.`
   3. fas fa-bullhorn · `Ads that feel real` — `Real faces and real words stand out in a feed full of polished adverts.`
   4. fas fa-film · `Content for months` — `One interview becomes a website video, ad cuts and social clips.`
-- **Work** H2: `Client testimonials we've filmed` · Shortcode `Cards – Testimonials`
+- **Examples:** skip for now. Add one or two testimonial Video widgets (class `b2-video-card`) when you have them.
 - **How it works** H2: `How your testimonial video comes together`
   1. `Choose your customers` — `We help you pick the stories that match the clients you want more of.`
   2. `Plan the day` — `We prepare easy questions and arrange the location: their business, yours, or a studio.`
@@ -795,7 +808,7 @@ A: Yes. We film your customers at their business, at yours, or in a studio, anyw
   3. fas fa-chart-line · `More followers, more enquiries` — `Videos made to be watched and shared bring new people to your page, and to your inbox.`
   4. fas fa-calendar-check · `No more blank calendar` — `One shoot day fills weeks of posts. You stop wondering what to post.`
 - Text under the panels: `Musicians: build up to your release with teasers and behind-the-scenes clips, then keep it going afterwards. Pair it with a <a href="/music-videos/">music video</a>.`
-- **Work** H2: `Social content we've made` · Shortcode `Cards – Social`, then row head `Latest from Instagram` + Shortcode `Cards – Instagram`
+- **Latest from Instagram**: row head (H2 `Latest from Instagram`, sub `Updates itself every time we post.`, see-all `Follow @b.2.visuals ›`) + Shortcode `Cards – Instagram`
 - **How it works** H2: `How your content comes together`
   1. `Your goals` — `Tell us who you want to reach and what you want them to do.`
   2. `The plan` — `We plan a batch of content ideas around those goals.`
@@ -825,7 +838,7 @@ A: The cost of social media content depends on how many videos you need each mon
 
 ---
 
-### D7. Work (`/work/`)
+### D7. Later: Work page (`/work/`, skip for now)
 - **Slug:** `work` · **Focus keyword:** `music video and corporate video portfolio`
 - **Hero** (`b2-hero b2-section`, min height 56vh, background still or the hero loop):
   - `b2-badge`: `Our work`
@@ -847,7 +860,7 @@ A: The cost of social media content depends on how many videos you need each mon
   - Image: Ben portrait, radius 12px. Alt: `Ben Badenhorst, founder and director of B2 Visuals`
   - H2: `Ben's story`
   - Text: `[CONFIRM: 2–3 sentences in your own voice. How you got into film, when you started, what you love about making videos. Keep it about the people you make videos for.]`
-  - Text: `Ben shot and edited Van West's <a href="/work/van-west-vuur-en-vlam/">Vuur En Vlam</a>, which passed 370,000 views on YouTube, then directed the band's next video, <a href="/work/van-west-krake/">Krake</a>. In 2026 he filmed and edited Jan Mattys' <a href="/work/jan-mattys-nog-nie/">Nog Nie</a> at Greensleeves Medieval Kingdom. For businesses, he makes <a href="/corporate-teleprompter-videos/">corporate and teleprompter videos</a> that help people come across confident on camera.`
+  - Text: `Ben shot and edited Van West's Vuur En Vlam, which passed 370,000 views on YouTube, then directed the band's next video, Krake. In 2026 he filmed and edited Jan Mattys' Nog Nie at Greensleeves Medieval Kingdom. For businesses, he makes <a href="/corporate-teleprompter-videos/">corporate and teleprompter videos</a> that help people come across confident on camera.`
 - **What it's like to work with us** — H2 + 4 Icon Boxes (`b2-panel`, title H3):
   1. fas fa-comment-dots · `You talk to the director` — `From your first message to delivery, you deal with Ben. No passing you around. [CONFIRM]`
   2. fas fa-receipt · `You always know the price` — `An itemised quote before you book. Location, studio and travel spelled out.`
@@ -929,16 +942,11 @@ Set these in the Rank Math panel (Elementor: top bar Rank Math icon; or in WordP
 
 | Page | Slug / URL | SEO title (chars) | Meta description (chars) | Focus keyword |
 |---|---|---|---|---|
-| Home | `/` | Video Production Company Johannesburg | B2 Visuals (50) | Music videos, corporate and teleprompter videos, testimonials and social content. Johannesburg video production, filming anywhere in South Africa. (146) | video production company Johannesburg |
+| Home | `/` | Video Production Company Johannesburg | B2 Visuals (50) | Corporate, teleprompter, testimonial and social media videos that build trust and win clients. Johannesburg video production, filming anywhere in SA. (149) | video production company Johannesburg |
 | Music Videos | `/music-videos/` | Music Video Production South Africa | B2 Visuals (48) | Music videos that look like a major release and perform on YouTube, Instagram and TikTok. Afrikaans and English artists, filmed anywhere in SA. (143) | music video production South Africa |
 | Corporate & Teleprompter | `/corporate-teleprompter-videos/` | Corporate & Teleprompter Videos Johannesburg | B2 Visuals (57) | Corporate video production in Johannesburg. CEO messages, training and explainer videos on teleprompter, so your people look confident on camera. (145) | corporate video production Johannesburg |
 | Testimonial Videos | `/testimonial-videos/` | Testimonial Video Production Johannesburg | B2 Visuals (54) | Client testimonial videos that build trust and help prospects buy sooner. For your website, ads and social media. Filmed in Johannesburg and across SA. (151) | testimonial video production |
 | Social Media Content | `/social-media-content/` | Social Media Content Creation Johannesburg | B2 Visuals (55) | Scroll-stopping short videos for Instagram, TikTok, LinkedIn and Shorts. Social media content creation in Johannesburg that keeps your brand visible. (149) | social media content creation Johannesburg |
-| Work | `/work/` | Our Work: Music & Corporate Videos | B2 Visuals (47) | Watch music videos, corporate, teleprompter and testimonial videos by B2 Visuals, including Van West's Vuur En Vlam with 370,000+ YouTube views. (144) | music video and corporate video portfolio |
-| Van West – Vuur En Vlam | `/work/van-west-vuur-en-vlam/` | Van West – Vuur En Vlam Music Video | B2 Visuals (48) | Watch Van West's Vuur En Vlam, an Afrikaans music video with 370,000+ YouTube views. Cinematography and edit by Ben Badenhorst of B2 Visuals. (141) | Van West Vuur En Vlam music video |
-| Van West – Krake | `/work/van-west-krake/` | Van West – Krake Music Video | B2 Visuals (41) | Watch Van West's Krake, an Afrikaans music video directed by Ben Badenhorst of B2 Visuals, a video production company in Johannesburg. (134) | Van West Krake music video |
-| Jan Mattys – Nog Nie | `/work/jan-mattys-nog-nie/` | Jan Mattys – Nog Nie Music Video | B2 Visuals (45) | Watch Jan Mattys' Nog Nie, filmed and edited by Ben Badenhorst at Greensleeves Medieval Kingdom. Music video production by B2 Visuals. (134) | Jan Mattys Nog Nie music video |
-| [CLIENT] – Teleprompter Video | `/work/[client-slug]-teleprompter-video/` | [CLIENT] Teleprompter Video | B2 Visuals (40) | A presenter-led teleprompter video for [CLIENT], filmed in a green-screen studio in Sunninghill, Johannesburg by B2 Visuals. (124) | teleprompter video production |
 | About | `/about/` | About Ben Badenhorst | B2 Visuals Johannesburg (46) | Meet Ben Badenhorst, the Johannesburg director behind B2 Visuals. Music and business videos filmed across Gauteng and anywhere in South Africa. (143) | video director Johannesburg |
 | Contact | `/contact/` | Get a Video Quote | B2 Visuals Johannesburg (43) | Get a quote for a music video, corporate, teleprompter, testimonial or social media video. Based in Johannesburg, filming anywhere in South Africa. (147) | video production quote |
 
@@ -948,7 +956,7 @@ For every page also check, in the Rank Math panel:
 - **Social tab:** set a Facebook image (1200×630) for the home page and each project.
 - Aim for the Rank Math score in the green, but don't stuff keywords. Each focus keyword appears in the H1 kicker, the SEO title, the description and once or twice in the body, and that's enough.
 
-**Internal links already in the copy:** every service page links to related services and to its projects, every project links back to its service row (More Like This) and to the quote page, Work links to Contact, About links to projects and services. When you add a project, link it from its service page's paragraph too.
+**Internal links already in the copy:** the home page links to every service, every service page links to related services and to the quote page, and About links to the services. When you add portfolio pages later, link each one from its service page.
 
 ---
 
@@ -965,7 +973,7 @@ Every file in `build/schema/` is ready to paste into an **HTML** widget at the b
 | `02-service-testimonial-videos.html` | /testimonial-videos/ | Service + FAQPage |
 | `02-service-social-media-content.html` | /social-media-content/ | Service + FAQPage |
 | `03-contact-faq.html` | /contact/ | FAQPage |
-| `04-project-*.html` | each project page | VideoObject |
+| `04-video-*.html` | Music Videos page now (one per embedded video); each project page later | VideoObject |
 | *(automatic)* | every page | BreadcrumbList and Organization from Rank Math |
 
 Notes:

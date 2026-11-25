@@ -265,6 +265,78 @@ footer a:hover{color:var(--b2-yellow)}
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .card:hover{transform:none!important}
 }
+
+/* ---------- v2: production-company layout ---------- */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:1100px){.svc-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.svc-grid{grid-template-columns:1fr}}
+.svc{position:relative;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--navy-900);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s;min-width:0}
+.svc .thumb{position:relative;aspect-ratio:16/9}
+.svc .thumb .art{position:absolute;inset:0}
+.svc .thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--navy-900) 0%,rgba(10,26,51,0) 60%)}
+.svc .num{position:absolute;left:18px;top:14px;z-index:2;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--b2-yellow);background:rgba(5,11,24,.7);padding:4px 10px;border-radius:var(--r-pill)}
+.svc .body{padding:4px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.svc h3{font-size:22px}
+.svc p{font-size:15px;color:var(--muted)}
+.svc .more{margin-top:auto;padding-top:6px;font-weight:800;font-size:15px;color:var(--b2-gold)}
+.svc .for{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.svc.flag{border-color:rgba(209,173,42,.45)}
+@media (hover:hover) and (min-width:981px){.svc:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(0,0,0,.5);border-color:rgba(209,173,42,.6)}.svc:hover .more{color:var(--b2-yellow)}}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:980px){.why{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.why{grid-template-columns:1fr}}
+.why div{padding:22px;border-radius:14px;border:1px solid var(--line);background:rgba(16,36,74,.35);display:flex;flex-direction:column;gap:8px;min-width:0}
+.why svg{width:30px;height:30px;color:var(--b2-gold)}
+.why h3{font-size:19px}
+.why p{font-size:15px;color:var(--muted)}
+.areas{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.areas span{padding:9px 16px;border-radius:var(--r-pill);border:1px solid var(--line);background:rgba(243,241,236,.05);font-weight:700;font-size:15px}
+.areas span.all{border-color:rgba(209,173,42,.6);color:var(--b2-yellow)}
+.twocol{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+@media (max-width:860px){.twocol{grid-template-columns:1fr;gap:20px}}
+.price{padding:clamp(24px,4vw,40px);border-radius:16px;background:linear-gradient(160deg,var(--navy-900),var(--navy-950));border:1px solid var(--line);display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
+@media (max-width:800px){.price{grid-template-columns:1fr}}
+.price h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}
+.price p{color:#D9DEE8}
+.price ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.price li{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:12px;background:rgba(243,241,236,.05);border:1px solid var(--line);font-weight:700}
+.price li b{width:28px;height:28px;flex:0 0 28px;border-radius:50%;display:grid;place-items:center;background:var(--grad-btn);color:var(--navy-950);font-size:14px}
+.faq{display:flex;flex-direction:column;gap:10px;max-width:860px}
+.faq details{border:1px solid var(--line);border-radius:12px;background:rgba(16,36,74,.35);overflow:hidden}
+.faq summary{cursor:pointer;list-style:none;padding:18px 52px 18px 20px;font-weight:800;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--b2-gold);transition:transform .2s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq details p{padding:0 20px 18px;color:#D9DEE8;border-top:1px solid var(--line);padding-top:14px}
+.links-line{color:var(--muted);max-width:760px}
+.links-line a{color:var(--b2-gold);font-weight:700}
+.art-corp{--art:radial-gradient(ellipse 45% 65% at 68% 42%,rgba(209,173,42,.55) 0%,rgba(209,173,42,0) 45%),radial-gradient(ellipse 70% 90% at 70% 50%,#2A5FA8 0%,#123566 35%,#081A36 65%,#050B18 95%)}
+.art-office{--art:linear-gradient(115deg,rgba(5,11,24,0) 40%,rgba(243,241,236,.10) 41%,rgba(5,11,24,0) 55%),radial-gradient(ellipse 60% 80% at 60% 45%,#3B6EA8 0%,#1B3E6E 35%,#0A1A33 75%)}
+.logos{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:14px}
+.logos .lbl{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.logos span:not(.lbl){height:44px;min-width:120px;padding:0 16px;display:grid;place-items:center;border-radius:10px;border:1px dashed rgba(243,241,236,.25);color:rgba(243,241,236,.55);font-weight:800;font-size:13px}
+.uses{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:980px){.uses{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.uses{grid-template-columns:1fr}}
+.uses div{display:flex;gap:14px;align-items:flex-start;padding:20px;border-radius:14px;background:var(--navy-900);border:1px solid var(--line);min-width:0}
+.uses svg{flex:0 0 26px;width:26px;height:26px;color:var(--b2-gold);margin-top:2px}
+.uses h3{font-size:18px;margin-bottom:4px}
+.uses p{font-size:15px;color:var(--muted)}
+.tele{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:clamp(24px,4vw,48px);border-radius:20px;background:radial-gradient(ellipse 60% 100% at 0% 0%,rgba(14,74,158,.55),transparent 60%),var(--navy-900);border:1px solid var(--line)}
+@media (max-width:860px){.tele{grid-template-columns:1fr;gap:24px}}
+.tele h2{font-size:clamp(26px,3vw,38px);margin-bottom:12px}
+.tele p{color:#D9DEE8}
+.tele .screen{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.tele .screen .art{position:absolute;inset:0}
+.tele .screen .script{position:absolute;left:12%;right:12%;top:18%;bottom:18%;display:flex;flex-direction:column;justify-content:center;gap:10px;text-align:center;font-weight:800;color:rgba(243,241,236,.92);font-size:clamp(14px,1.6vw,19px);line-height:1.35;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.tele .screen .script span{opacity:.45}
+.tele .screen .script span.on{opacity:1;color:var(--b2-yellow)}
+.artists{display:grid;grid-template-columns:1fr 1.4fr;gap:28px;align-items:center}
+@media (max-width:900px){.artists{grid-template-columns:1fr}}
+.artists .track{margin-block:0;padding-block:0}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:600px){.mini{grid-template-columns:1fr 1fr}.mini .card:last-child{display:none}}
+.mini .card{flex:none}
 </style>
 
 <!-- NAV (header template) -->
@@ -273,12 +345,12 @@ footer a:hover{color:var(--b2-yellow)}
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
   <nav aria-label="Main">
     <ul class="nav-links" id="navLinks">
-      <li><a href="#music-videos" data-soon>Music Videos</a></li>
-      <li><a href="#corporate" data-soon>Corporate</a></li>
+      <li><a href="#corporate">Corporate &amp; Teleprompter</a></li>
       <li><a href="#testimonial-videos" data-soon>Testimonials</a></li>
       <li><a href="#social" data-soon>Social Content</a></li>
-      <li><a href="#home" data-scroll="rows">Work</a></li>
+      <li><a href="#music-videos" data-soon>Music Videos</a></li>
       <li><a href="#about" data-soon>About</a></li>
+      <li><a href="#contact" data-quote>Contact</a></li>
     </ul>
   </nav>
   <button class="btn btn-primary" data-quote>Get a quote</button>
@@ -286,133 +358,226 @@ footer a:hover{color:var(--b2-yellow)}
 
 <!-- =================== HOME =================== -->
 <div class="view" id="view-home">
-  <section class="hero" aria-label="Featured">
-    <div class="hero-media" aria-hidden="true"><div class="art art-reel"></div></div>
+  <section class="hero" aria-label="Introduction">
+    <div class="hero-media" aria-hidden="true"><div class="art art-corp"></div></div>
     <div class="hero-fade" aria-hidden="true"></div>
     <span class="media-note" aria-hidden="true">Your muted showreel loops here</span>
     <div class="hero-content wrap">
-      <span class="badge">Featured reel</span>
-      <h1><span class="h1-kicker">Video production company in Johannesburg</span><span class="h1-title">Made to be <em>watched.</em></span></h1>
-      <p class="synopsis">Music videos that look like a major release. Business videos that make you the obvious choice. Filmed anywhere in South Africa.</p>
-      <p class="tags"><span>Music Videos</span><span>Corporate &amp; Teleprompter</span><span>Testimonials</span><span class="hot">370K+ views on one release</span></p>
+      <span class="badge">Video production company</span>
+      <h1><span class="h1-kicker">Corporate video production in Johannesburg</span><span class="h1-title">Look as established <em>as you are.</em></span></h1>
+      <p class="synopsis">Corporate, teleprompter, testimonial and social media videos that build trust, win clients and set you apart from competitors. Filmed in a studio or at your premises, anywhere in South Africa.</p>
+      <p class="tags"><span>Corporate &amp; Teleprompter</span><span>Testimonials</span><span>Social Content</span><span>Music Videos</span></p>
       <div class="hero-ctas">
-        <button class="btn btn-play" data-play="reel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play</button>
-        <button class="btn btn-ghost" data-quote>Get a quote</button>
+        <button class="btn btn-primary" data-quote>Get a quote</button>
+        <button class="btn btn-ghost" data-play="reel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch the showreel</button>
       </div>
     </div>
   </section>
 
   <main>
-    <div class="trust wrap"><span><strong>370,000+</strong>&nbsp;YouTube views on Vuur En Vlam</span><span>Shoots anywhere in South Africa</span><span>Studio or location, sorted for you</span></div>
-
-    <div id="rows" style="display:flex;flex-direction:column;gap:44px">
-      <section class="row" data-row="featured" aria-labelledby="r1"></section>
-      <section class="row" data-row="music" aria-labelledby="r2"></section>
-      <section class="row" data-row="corporate" aria-labelledby="r3"></section>
-      <section class="row" data-row="testimonials" aria-labelledby="r4"></section>
-      <section class="row" data-row="social" aria-labelledby="r5"></section>
-      <section class="row" data-row="instagram" aria-labelledby="r6"></section>
+    <div class="wrap" style="margin-top:-24px">
+      <div class="trust"><span>One team from brief to final edit</span><span>Studio or your premises</span><span>Anywhere in South Africa</span></div>
+      <div class="logos" aria-label="Clients"><span class="lbl">Trusted by</span><span>[CLIENT LOGO]</span><span>[CLIENT LOGO]</span><span>[CLIENT LOGO]</span><span>[CLIENT LOGO]</span></div>
     </div>
 
-    <section class="wrap" aria-label="Who we help">
-      <div class="split">
-        <div class="panel">
-          <span class="eyebrow">For artists</span>
-          <h2>A video that makes your release feel big.</h2>
-          <ul>
-            <li>Looks like it had a label budget behind it</li>
-            <li>Built to hold attention on YouTube, Instagram and TikTok</li>
-            <li>Vertical cut-downs included, so you can promote for weeks</li>
-            <li>A clear price up front. No surprises after the shoot.</li>
-          </ul>
-          <p class="af-line" lang="af">Afrikaanse musiek verdien 'n video wat net so hard slaan.</p>
-          <div class="links"><a class="chip" href="#music-videos" data-soon>Music videos</a><a class="chip" href="#social" data-soon>Social content</a></div>
+    <section class="wrap" aria-labelledby="svcH">
+      <div class="sec-head"><h2 id="svcH">What we make</h2><p>Four kinds of video. One team that handles everything, from the brief to the final file.</p></div>
+      <div class="svc-grid">
+        <a class="svc flag" href="#corporate"><div class="thumb"><div class="art art-corp"></div><span class="num">Most requested</span></div><div class="body"><h3>Corporate &amp; Teleprompter</h3><p>CEO messages, training, explainers and presenter-led studio videos. Your people come across confident and natural, without memorising a line.</p><span class="more">Explore corporate videos ›</span></div></a>
+        <a class="svc" href="#testimonial-videos" data-soon><div class="thumb"><div class="art art-testimonial"></div><span class="num">Build trust</span></div><div class="body"><h3>Testimonial Videos</h3><p>Real customers telling their story on camera, so prospects trust you faster and buy sooner. For your website, ads and social media.</p><span class="more">Explore testimonial videos ›</span></div></a>
+        <a class="svc" href="#social" data-soon><div class="thumb"><div class="art art-office"></div><span class="num">Stay visible</span></div><div class="body"><h3>Social Media Content</h3><p>A steady flow of professional video, so your brand stays visible and grows its following and enquiries.</p><span class="more">Explore social content ›</span></div></a>
+        <a class="svc" href="#music-videos" data-soon><div class="thumb"><div class="art art-fire"></div><span class="num">For artists</span></div><div class="body"><h3>Music Videos</h3><p>A big-release look for your song, made to stand out on YouTube, Instagram and TikTok, with vertical cut-downs included.</p><span class="more">Explore music videos ›</span></div></a>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="outH">
+      <div class="sec-head"><h2 id="outH">What video does for your business</h2><p>People decide who to trust before they ever call you. Video is how you win that moment.</p></div>
+      <div class="why">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>Builds trust faster</h3><p>A professional video tells people you're established before they've spoken to you.</p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><h3>Brings in more enquiries</h3><p>Video on your website, LinkedIn and ads turns visitors into conversations.</p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><h3>Sets you apart</h3><p>Many competitors still rely on text and stock photos. Video makes you the one people remember.</p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Saves your team time</h3><p>Record training and onboarding once. Use it with every new hire.</p></div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="useH">
+      <div class="sec-head"><h2 id="useH">Videos we make for businesses</h2></div>
+      <div class="uses">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span><h3>CEO &amp; leadership messages</h3><p>Announcements, results and strategy, delivered with confidence.</p></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg><span><h3>Training &amp; onboarding</h3><p>Clear, consistent training your team can watch any time.</p></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg><span><h3>Product &amp; service explainers</h3><p>Show customers what you do and why it matters, in two minutes.</p></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span><h3>Presenter-led studio videos</h3><p>Teleprompter and green screen, for a polished, on-brand look.</p></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span><h3>Client testimonials</h3><p>Happy customers telling prospects why they chose you.</p></span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><span><h3>Social &amp; LinkedIn content</h3><p>Short videos that keep your brand in front of the right people.</p></span></div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="teleH">
+      <div class="tele">
+        <div>
+          <span class="badge" style="margin-bottom:12px">Teleprompter videos</span>
+          <h2 id="teleH">No memorising. No awkward takes.</h2>
+          <p>Your script scrolls on a screen in front of the camera, at your pace. You look straight at your viewer and speak naturally, and we guide every take. Most people are comfortable after the first few minutes.</p>
+          <div class="hero-ctas" style="margin-top:18px"><a class="btn btn-ghost" href="#corporate">How teleprompter videos work</a></div>
         </div>
-        <div class="panel">
-          <span class="eyebrow">For businesses</span>
-          <h2>Look like the company people trust first.</h2>
-          <ul>
-            <li>Your team comes across confident and natural on camera</li>
-            <li>No memorising lines: you read from the teleprompter</li>
-            <li>Real clients telling prospects why they chose you</li>
-            <li>Content that keeps your brand visible every week</li>
-          </ul>
-          <div class="links"><a class="chip" href="#corporate" data-soon>Corporate &amp; teleprompter</a><a class="chip" href="#testimonial-videos" data-soon>Testimonial videos</a></div>
-        </div>
+        <div class="screen" aria-hidden="true"><div class="art art-corp"></div><div class="script"><span>Welcome to our quarterly update.</span><span class="on">This year, we grew in every region.</span><span>Here's what that means for you.</span></div></div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="whyH">
+      <div class="sec-head"><h2 id="whyH">Why work with B2 Visuals</h2><p>You get a finished video, not a list of things to organise.</p></div>
+      <div class="why">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg><h3>One team, start to finish</h3><p>Brief, planning, shoot day and edit, handled by one team. No juggling suppliers.</p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/></svg><h3>We bring everything</h3><p>Everything the shoot needs comes with us. Your team only needs to show up.</p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><h3>A clear quote</h3><p>Location, studio and travel are itemised before you book. Easy to get signed off.</p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><h3>Anywhere in SA</h3><p>Based in Johannesburg. At your office, on location, or in a studio in your city.</p></div>
       </div>
     </section>
 
     <section class="wrap" aria-labelledby="how">
       <div class="sec-head"><h2 id="how">How it works</h2><p>Four steps. You always know what happens next and what it costs.</p></div>
       <ol class="steps">
-        <li><h3>Tell us what you're making</h3><p>Send your song, your idea or your brief by WhatsApp or the quote form.</p></li>
-        <li><h3>Get a clear quote</h3><p>Location, studio and travel are itemised, so you see exactly what you pay for.</p></li>
-        <li><h3>Shoot day</h3><p>We bring everything the shoot needs. You show up and perform, or read from the teleprompter.</p></li>
-        <li><h3>Ready to post</h3><p>You get the finished video, plus vertical versions for Reels, TikTok and Shorts, on the date we agree before the shoot.</p></li>
+        <li><h3>Share your brief</h3><p>Tell us who the video is for and what it must achieve, by WhatsApp or the quote form.</p></li>
+        <li><h3>Get a clear quote</h3><p>Location, studio and travel are itemised, so it's easy to approve.</p></li>
+        <li><h3>Shoot day</h3><p>We bring everything the shoot needs. Your people read from the teleprompter, or simply talk.</p></li>
+        <li><h3>Ready to use</h3><p>You get your finished video in every format you need, on the date agreed before the shoot.</p></li>
       </ol>
     </section>
 
     <section class="wrap" aria-labelledby="tst">
-      <div class="sec-head"><h2 id="tst">What our clients say</h2><p>Artists and businesses, in their own words.</p></div>
+      <div class="sec-head"><h2 id="tst">What our clients say</h2><p>In their own words.</p></div>
       <div class="quotes">
-        <figure class="quote"><blockquote><span class="ph">[TESTIMONIAL 1]</span> Paste a short quote here. Best if it names a result: views, bookings, enquiries.</blockquote><figcaption><span class="avatar">AB</span><span class="who"><b>[Name]</b>Artist · [Song title]</span></figcaption></figure>
-        <figure class="quote"><blockquote><span class="ph">[TESTIMONIAL 2]</span> What it was like on set. Did they feel at ease? Was it fun?</blockquote><figcaption><span class="avatar">CD</span><span class="who"><b>[Name]</b>Marketing Manager · [Company]</span></figcaption></figure>
-        <figure class="quote"><blockquote><span class="ph">[TESTIMONIAL 3]</span> How the price and process felt. Clear? Any surprises?</blockquote><figcaption><span class="avatar">EF</span><span class="who"><b>[Name]</b>Manager · [Artist]</span></figcaption></figure>
-        <figure class="quote"><blockquote><span class="ph">[TESTIMONIAL 4]</span> What changed after the video went live.</blockquote><figcaption><span class="avatar">GH</span><span class="who"><b>[Name]</b>Founder · [Company]</span></figcaption></figure>
+        <figure class="quote"><blockquote><span class="ph">[TESTIMONIAL 1]</span> Paste a short quote. Best if it names a result: more enquiries, a smoother launch, time saved.</blockquote><figcaption><span class="avatar">AB</span><span class="who"><b>[Name]</b>Marketing Manager · [Company]</span></figcaption></figure>
+        <figure class="quote"><blockquote><span class="ph">[TESTIMONIAL 2]</span> How the presenter felt on camera. Easier than expected?</blockquote><figcaption><span class="avatar">CD</span><span class="who"><b>[Name]</b>CEO · [Company]</span></figcaption></figure>
+        <figure class="quote"><blockquote><span class="ph">[TESTIMONIAL 3]</span> How the quote and process felt. Clear? On time?</blockquote><figcaption><span class="avatar">EF</span><span class="who"><b>[Name]</b>HR Manager · [Company]</span></figcaption></figure>
+        <figure class="quote"><blockquote><span class="ph">[TESTIMONIAL 4]</span> An artist's words about their music video.</blockquote><figcaption><span class="avatar">GH</span><span class="who"><b>[Name]</b>Artist · [Song title]</span></figcaption></figure>
       </div>
       <div class="reviews-cta"><a class="btn btn-ghost" href="#home" data-soon="Links to your Google reviews">Read our Google reviews</a><span>Real reviews, straight from Google.</span></div>
     </section>
 
-    <section class="wrap" aria-label="About B2 Visuals">
-      <div class="about-strip">
-        <div class="portrait" aria-hidden="true">BB</div>
-        <p><b>B2 Visuals</b> is a video production company in Johannesburg, run by director Ben Badenhorst. You get music videos, corporate and teleprompter videos, testimonial videos and social media content, filmed on location or in a studio anywhere in South Africa. <a href="#about" data-soon>Meet Ben</a></p>
+    <section class="wrap" aria-labelledby="artH">
+      <div class="panel artists">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <span class="eyebrow">For artists</span>
+          <h2 id="artH">Music videos that make your release feel big.</h2>
+          <p style="color:#D9DEE8">Big-release look, made for YouTube, Instagram and TikTok, with vertical cut-downs to promote it. Our work for Van West passed 370,000 YouTube views.</p>
+          <p class="af-line" lang="af">Afrikaanse musiek verdien 'n video wat net so hard slaan.</p>
+          <div class="links"><a class="chip" href="#music-videos" data-soon>Music videos</a></div>
+        </div>
+        <div class="mini" id="miniCards"></div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="areasH">
+      <div class="about-strip" style="grid-template-columns:1fr">
+        <div>
+          <h2 id="areasH" style="font-size:clamp(22px,2.4vw,30px);margin-bottom:10px">Video production in Johannesburg and across South Africa</h2>
+          <p><b>B2 Visuals</b> is a video production company in Johannesburg, run by director Ben Badenhorst. We film across Gauteng and travel anywhere in South Africa: at your office, on location, or in a studio in the city that suits you. <a href="#about" data-soon>Meet Ben</a></p>
+          <div class="areas"><span>Johannesburg</span><span>Sandton</span><span>Randburg</span><span>Roodepoort</span><span>Krugersdorp</span><span>Midrand</span><span>Pretoria</span><span class="all">Anywhere in South Africa</span></div>
+        </div>
       </div>
     </section>
 
     <section class="wrap" aria-labelledby="cta1">
       <div class="cta-band">
-        <h2 id="cta1">Got a release or a launch coming up?</h2>
-        <p>Tell us what you're making and where. You'll get a clear quote with location, studio and travel spelled out.</p>
+        <h2 id="cta1">Ready to look as established as you are?</h2>
+        <p>Tell us what the video is for and where you'd like to film. You'll get a clear quote with location, studio and travel spelled out.</p>
         <div class="hero-ctas"><button class="btn btn-primary" data-quote>Get a quote</button><a class="btn btn-ghost" href="#home" data-soon="Opens WhatsApp with your number">WhatsApp us</a></div>
       </div>
     </section>
   </main>
 </div>
 
-<!-- =================== PROJECT PAGE =================== -->
-<div class="view" id="view-project" hidden>
-  <section class="title-hero" aria-label="Title">
-    <div class="hero-media" aria-hidden="true"><div class="art" id="pArt"></div></div>
+<!-- =================== SERVICE PAGE: CORPORATE & TELEPROMPTER =================== -->
+<div class="view" id="view-service" hidden>
+  <section class="title-hero" aria-label="Corporate and teleprompter videos" style="min-height:min(76vh,720px)">
+    <div class="hero-media" aria-hidden="true"><div class="art art-office"></div></div>
     <div class="hero-fade" aria-hidden="true"></div>
-    <span class="media-note" aria-hidden="true">Your video still goes here</span>
+    <span class="media-note" aria-hidden="true">Studio still or short loop goes here</span>
     <div class="hero-content wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span aria-hidden="true">›</span><a href="#home" data-scroll="rows">Work</a><span aria-hidden="true">›</span><span id="pCrumb"></span></nav>
-      <h1><small id="pArtist"></small><span id="pTitle"></span></h1>
-      <p class="tags" id="pTags"></p>
-      <p class="synopsis" id="pSyn"></p>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a><span aria-hidden="true">›</span><span>Corporate &amp; Teleprompter Videos</span></nav>
+      <span class="badge">Corporate &amp; teleprompter</span>
+      <h1 style="display:flex;flex-direction:column;gap:10px"><span class="h1-kicker">Corporate video production in Johannesburg</span><span class="h1-title" style="font-size:clamp(40px,6.4vw,80px)">Confident on camera. <em>Every time.</em></span></h1>
+      <p class="synopsis">CEO messages, training videos, explainers and presenter-led studio videos. Your people come across confident and natural, and nobody memorises a line.</p>
+      <p class="tags"><span>Teleprompter</span><span>Studio or on-site</span><span>Johannesburg &amp; all of SA</span></p>
       <div class="hero-ctas">
-        <button class="btn btn-play" id="pPlay"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Play</button>
-        <button class="btn btn-ghost" data-quote id="pCta">Get a quote</button>
+        <button class="btn btn-primary" data-quote>Get a quote</button>
+        <button class="btn btn-ghost" data-play="reel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch an example</button>
       </div>
     </div>
   </section>
   <main>
-    <section class="wrap facts">
-      <div class="story" id="pStory"></div>
-      <aside class="credits" aria-labelledby="crd"><h2 id="crd">Credits</h2><dl id="pCredits"></dl><div class="genre" id="pGenre"></div></aside>
+    <section class="wrap" aria-labelledby="sv1">
+      <div class="sec-head"><h2 id="sv1">What a professional video does for your business</h2></div>
+      <div class="why">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><h3>Clients trust you sooner</h3><p>A polished video tells people you're established before they've spoken to you.</p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><h3>Your team looks confident</h3><p>With a teleprompter, presenters look straight into the lens and speak naturally. No memorising, no awkward pauses.</p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><h3>You stand out</h3><p>Many businesses in your space still rely on text and stock photos. Video makes you the one people remember.</p></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v8h16v-8M12 3v13M7 8l5-5 5 5"/></svg><h3>One shoot, many uses</h3><p>Use it on your website, on LinkedIn, in onboarding, in pitches and in email.</p></div>
+      </div>
     </section>
-    <section class="row" data-row="more" aria-labelledby="r7"></section>
+
+    <section class="wrap" aria-labelledby="sv2">
+      <div class="tele">
+        <div>
+          <h2 id="sv2">What is a teleprompter video?</h2>
+          <p>A teleprompter video is a video where the presenter reads their script from a screen in front of the camera, so they look straight at the viewer without memorising a word. It's how CEO messages, training videos and explainers end up sounding natural and confident.</p>
+        </div>
+        <ul class="uses" style="grid-template-columns:1fr;list-style:none;margin:0;padding:0">
+          <li style="display:contents"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span><h3>CEO &amp; leadership messages</h3></span></div></li>
+          <li style="display:contents"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span><h3>Training &amp; onboarding videos</h3></span></div></li>
+          <li style="display:contents"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span><h3>Product &amp; service explainers</h3></span></div></li>
+          <li style="display:contents"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span><h3>Presenter-led studio videos, incl. green screen</h3></span></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="sv3">
+      <div class="sec-head"><h2 id="sv3">How your corporate video comes together</h2></div>
+      <ol class="steps">
+        <li><h3>Share your brief</h3><p>Tell us who the video is for and what it must achieve.</p></li>
+        <li><h3>Script and plan</h3><p>Send your key points. We help shape them into a script that sounds like you, and book the studio or plan your office shoot.</p></li>
+        <li><h3>Shoot day</h3><p>You read from the teleprompter. We guide every take and bring everything the shoot needs.</p></li>
+        <li><h3>Ready to use</h3><p>You get your finished video in the formats you need, on the date agreed before the shoot.</p></li>
+      </ol>
+    </section>
+
+    <section class="wrap" aria-labelledby="sv4">
+      <div class="price">
+        <div><h2 id="sv4">What does a corporate video cost?</h2><p>Every corporate video is quoted on its own, because three things change the price. Filming several videos in one session gives you the best value. You get an itemised quote before you book, ready for sign-off.</p><div class="hero-ctas" style="margin-top:18px"><button class="btn btn-primary" data-quote>Get your quote</button></div></div>
+        <ul><li><b>1</b>Where you film</li><li><b>2</b>Whether you need a studio</li><li><b>3</b>How many videos per session</li></ul>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="sv5">
+      <div class="quotes" style="grid-template-columns:1fr;max-width:760px">
+        <figure class="quote"><blockquote><span class="ph">[TESTIMONIAL]</span> A business client's words: how the presenter felt, how the video was used, what it changed.</blockquote><figcaption><span class="avatar">AB</span><span class="who"><b>[Name]</b>[Role] · [Company]</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="sv6">
+      <div class="sec-head"><h2 id="sv6">Corporate video questions</h2></div>
+      <div class="faq">
+        <details><summary>What is a teleprompter video?</summary><p>A teleprompter video is a video where the presenter reads their script from a screen in front of the camera, so they look straight at the viewer without memorising a word. It is the easiest way to make CEO messages, training videos and explainers that sound natural and confident.</p></details>
+        <details><summary>Do I have to memorise my lines?</summary><p>No. Your script scrolls on the teleprompter at your speaking pace. We guide you through every take, so you come across relaxed and natural, even if you&#x27;ve never been on camera before.</p></details>
+        <details><summary>Can you film at our office?</summary><p>Yes. We film at your office, at a location, or in a studio. We&#x27;ll suggest what looks best for your message and your budget, and we bring everything the shoot needs.</p></details>
+        <details><summary>Can you book a studio for us?</summary><p>Yes. We have filmed in a green-screen studio in Sunninghill, Johannesburg, and can book studios in other cities too. The studio cost is included in your quote.</p></details>
+        <details><summary>How much does a corporate video cost in Johannesburg?</summary><p>The cost of a corporate video depends on the location, whether you need a studio, and how many videos you film in one session. Filming several videos on the same day is the most cost-effective option. Send your brief and you get a clear, itemised quote.</p></details>
+        <details><summary>How long until we get our corporate video?</summary><p>You get a firm delivery date in writing before the shoot, planned around your launch, event or campaign. If you have a hard deadline, tell us on the quote form and we&#x27;ll plan the edit around it.</p></details>
+      </div>
+    </section>
+
+    <div class="wrap"><p class="links-line">Want customers to vouch for you too? See <a href="#testimonial-videos" data-soon>testimonial videos</a>. Need a steady stream of posts? See <a href="#social" data-soon>social media content</a>.</p></div>
+
     <section class="wrap" aria-labelledby="cta2">
       <div class="cta-band">
-        <h2 id="cta2"></h2>
-        <p id="pCtaText"></p>
+        <h2 id="cta2">Need your team to look this good on camera?</h2>
+        <p>Tell us what the video is for. You'll get a quote with the studio and travel spelled out.</p>
         <div class="hero-ctas"><button class="btn btn-primary" data-quote>Get a quote</button><a class="btn btn-ghost" href="#home" data-soon="Opens WhatsApp with your number">WhatsApp us</a></div>
       </div>
     </section>
   </main>
 </div>
-
 <!-- FOOTER (footer template) -->
 <footer>
   <div class="wrap">
@@ -422,8 +587,8 @@ footer a:hover{color:var(--b2-yellow)}
         <div class="nap"><b>B2 Visuals</b><span>Video production company, Johannesburg, Gauteng</span><span>Filming anywhere in South Africa</span><span class="ph">[PHONE] · [EMAIL]</span></div>
         <a class="photo-link" href="#home" data-soon="Links to your photography site">Need photos too? →</a>
       </div>
-      <div><h3>Services</h3><ul><li><a href="#music-videos" data-soon>Music videos</a></li><li><a href="#corporate" data-soon>Corporate &amp; teleprompter</a></li><li><a href="#testimonial-videos" data-soon>Testimonial videos</a></li><li><a href="#social" data-soon>Social media content</a></li></ul></div>
-      <div><h3>Explore</h3><ul><li><a href="#home" data-scroll="rows">Work</a></li><li><a href="#about" data-soon>About Ben</a></li><li><a href="#contact" data-soon>Contact</a></li><li><a href="https://www.instagram.com/b.2.visuals/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+      <div><h3>Services</h3><ul><li><a href="#corporate">Corporate &amp; teleprompter</a></li><li><a href="#testimonial-videos" data-soon>Testimonial videos</a></li><li><a href="#social" data-soon>Social media content</a></li><li><a href="#music-videos" data-soon>Music videos</a></li></ul></div>
+      <div><h3>Company</h3><ul><li><a href="#about" data-soon>About Ben</a></li><li><a href="#contact" data-quote>Get a quote</a></li><li><a href="https://www.instagram.com/b.2.visuals/" target="_blank" rel="noopener">Instagram</a></li><li><a href="#home" data-soon="Your POPIA privacy policy">Privacy policy</a></li></ul></div>
       <div><h3>Areas we film</h3><ul><li>Johannesburg · Sandton · Randburg</li><li>Roodepoort · Krugersdorp</li><li>Midrand · Pretoria</li><li>Anywhere in South Africa</li></ul></div>
     </div>
     <div class="f-bottom"><span>© 2026 B2 Visuals. All rights reserved.</span><span>Clickable preview · not the live site</span></div>
@@ -432,13 +597,13 @@ footer a:hover{color:var(--b2-yellow)}
 
 <a class="wa" href="#home" data-soon="Opens wa.me/[NUMBER] in WhatsApp" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.04 3C9 3 3.3 8.7 3.3 15.73c0 2.25.6 4.45 1.72 6.38L3.2 29l7.08-1.77a12.7 12.7 0 0 0 5.76 1.38h.01c7.03 0 12.74-5.7 12.74-12.73C28.79 8.7 23.08 3 16.04 3zm0 23.3h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.2 1.05 1.12-4.09-.25-.42a10.56 10.56 0 0 1-1.62-5.62C5.29 9.86 10.12 5.03 16.05 5.03c5.92 0 10.74 4.83 10.74 10.76 0 5.93-4.82 10.51-10.75 10.51zm5.89-7.9c-.32-.16-1.91-.94-2.2-1.05-.3-.11-.51-.16-.73.16-.21.32-.83 1.05-1.02 1.27-.19.21-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.9-1.8-2.22-.18-.32-.02-.5.14-.65.15-.15.32-.38.48-.56.16-.19.21-.32.32-.54.1-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.53-.54-.73-.55h-.62c-.21 0-.56.08-.85.4-.3.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.25 3.44 5.46 4.82.76.33 1.36.53 1.82.68.77.24 1.46.21 2.01.13.61-.09 1.91-.78 2.18-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.62-.37z"/></svg></a>
 
-<nav class="review-bar" aria-label="Preview pages"><a href="#home" id="tabHome" class="on">Homepage</a><a href="#work-vuur-en-vlam" id="tabProj">Project page</a></nav>
+<nav class="review-bar" aria-label="Preview pages"><a href="#home" id="tabHome" class="on">Homepage</a><a href="#corporate" id="tabSvc">Service page</a></nav>
 
 <!-- Lightbox -->
 <div class="overlay" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Video player">
   <button class="close" data-close aria-label="Close">×</button>
   <div class="lb-box"><div class="art" id="lbArt"></div>
-    <div class="lb-msg"><p id="lbText">On the live site, the video plays right here in a lightbox. It only loads when someone presses Play, so your pages stay fast.</p><a class="btn btn-play" id="lbLink" href="#" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
+    <div class="lb-msg"><p id="lbText"></p><a class="btn btn-play" id="lbLink" href="#" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>
   </div>
 </div>
 
@@ -472,69 +637,22 @@ footer a:hover{color:var(--b2-yellow)}
 
 <script>
 const ICON_PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>';
-const P={
- "work-vuur-en-vlam":{artist:"Van West",title:"Vuur En Vlam",year:"2022",type:"Music Video",art:"art-fire",yt:"https://youtu.be/T99gpP8RGJE",
-  tags:["2022","Music Video","Afrikaans Pop","370K+ views"],
-  syn:"A song about fire needed a video with the same heat. Fans watched it, then watched it again.",
-  credits:[["Artist","Van West"],["Director","Jannes Erasmus"],["Cinematography & edit","Ben Badenhorst"],["Year","2022"]],
-  genre:["Music video","Afrikaans pop","Performance"],
-  story:`<h2>The story behind the video</h2>
-   <div><h3>What Van West wanted</h3><p>A video as bold as the song. Something fans would play more than once, share with friends, and remember the next time the track came on the radio.</p></div>
-   <div><h3>What the video did</h3><p>Vuur En Vlam passed 370,000 views on YouTube. That's 370,000 chances for a new fan to find Van West, and a video the band can point to every time they pitch a show.</p></div>
-   <div class="stat"><b>370,000+</b><span>YouTube views and counting</span></div>
-   <div><h3>Why it worked</h3><p>Every shot was made to look great on a big screen and still read on a phone. The edit keeps the energy up from the first beat, so viewers stay to the end.</p></div>`,
-  cta:"Want this kind of reach for your release?",ctaText:"Send your song and your release date. You'll get a clear quote, with location, studio and travel spelled out."},
- "work-krake":{artist:"Van West",title:"Krake",year:"2023",type:"Music Video",art:"art-krake",yt:"https://youtu.be/t8Ipkj02IqM",
-  tags:["2023","Music Video","Afrikaans","Directed by Ben Badenhorst"],
-  syn:"Van West came back for their next release. This time Ben directed.",
-  credits:[["Artist","Van West"],["Director","Ben Badenhorst"],["Year","2023"]],
-  genre:["Music video","Afrikaans"],
-  story:`<h2>The story behind the video</h2>
-   <div><h3>What Van West wanted</h3><p>After Vuur En Vlam, the band wanted their next video to raise the bar again. <span class="ph">[Add one line on the idea or feeling of Krake.]</span></p></div>
-   <div><h3>What the video did</h3><p><span class="ph">[Add a result: YouTube views, playlist or radio adds, a sold-out launch.]</span></p></div>
-   <div><h3>Why it matters to you</h3><p>Artists come back when the first video works. Van West did.</p></div>`,
-  cta:"Ready for a video your fans replay?",ctaText:"Send your song and your release date. You'll get a clear quote with no surprises."},
- "work-nog-nie":{artist:"Jan Mattys",title:"Nog Nie",year:"2026",type:"Music Video",art:"art-castle",yt:"https://youtu.be/aSi14iEmq3Q",
-  tags:["2026","Music Video","Afrikaans","Greensleeves Medieval Kingdom"],
-  syn:"A whole medieval world as the set. The kind of backdrop most music videos can't afford to build.",
-  credits:[["Artist","Jan Mattys"],["Filmed & edited by","Ben Badenhorst"],["Location","Greensleeves Medieval Kingdom"],["Year","2026"]],
-  genre:["Music video","Afrikaans","Location shoot"],
-  story:`<h2>The story behind the video</h2>
-   <div><h3>What Jan Mattys wanted</h3><p>A video that looks nothing like the rest of his feed. <span class="ph">[Add one line on the song's idea.]</span></p></div>
-   <div><h3>How we got there</h3><p>We found a location that already looks like a film set: Greensleeves Medieval Kingdom. Big look, no set-building budget.</p></div>
-   <div><h3>What the video did</h3><p><span class="ph">[Add a result: views, shares, bookings.]</span></p></div>`,
-  cta:"Have a location in mind? Or need one found?",ctaText:"Tell us the feeling you're after. We'll suggest places that fit your budget."},
- "work-corporate":{artist:"[CLIENT]",title:"Teleprompter Video",year:"[YEAR]",type:"Corporate Video",art:"art-studio",yt:"[LINK]",
-  tags:["Corporate","Teleprompter","Green-screen studio","Sunninghill"],
-  syn:"A presenter-led video filmed in a green-screen studio in Sunninghill. Confident on camera, no lines to memorise.",
-  credits:[["Client","[CLIENT]"],["Studio","Green-screen studio, Sunninghill"],["Production","B2 Visuals"]],
-  genre:["Corporate video","Teleprompter","Studio"],
-  story:`<h2>The story behind the video</h2>
-   <div><h3>What [CLIENT] wanted</h3><p><span class="ph">[e.g. A clear message from leadership that looks as professional as the company is.]</span></p></div>
-   <div><h3>How we made it easy</h3><p>The presenter read from a teleprompter, so they spoke naturally without memorising a word. We booked the studio, so all they had to do was arrive.</p></div>
-   <div><h3>What the video did</h3><p><span class="ph">[Add a result: used in onboarding, on the website, in pitches.]</span></p></div>`,
-  cta:"Need your team to look this good on camera?",ctaText:"Tell us what the video is for. You'll get a quote with the studio and crew included."}
+const V={
+ "work-vuur-en-vlam":{art:"art-fire",yt:"https://youtu.be/T99gpP8RGJE"},
+ "work-krake":{art:"art-krake",yt:"https://youtu.be/t8Ipkj02IqM"},
+ "work-nog-nie":{art:"art-castle",yt:"https://youtu.be/aSi14iEmq3Q"}
 };
-const C=(href,art,ttl,kicker,meta,pill,cls="")=>`<a class="card ${cls}" href="${href}"><div class="thumb"><div class="art ${art}"></div>${pill?`<span class="pill">${pill}</span>`:""}<span class="playdot">${ICON_PLAY}</span><span class="ttl">${kicker?`<small>${kicker}</small>`:""}${ttl}</span></div><div class="meta">${meta}</div></a>`;
-const G=(label,cls="")=>`<a class="card ghost ${cls}" href="#home" data-soon="Add your next project here"><div class="thumb"><div class="art art-empty"></div><span class="ttl">${label}</span></div><div class="meta">Placeholder</div></a>`;
-const cVuur=C("#work-vuur-en-vlam","art-fire","Vuur En Vlam","Van West","<b>Music Video</b> · 2022 · 370K+ views","370K+ views");
-const cKrake=C("#work-krake","art-krake","Krake","Van West","<b>Music Video</b> · 2023 · Directed by Ben","");
-const cNog=C("#work-nog-nie","art-castle","Nog Nie","Jan Mattys","<b>Music Video</b> · 2026","New");
-const cCorp=C("#work-corporate","art-studio","Teleprompter Video","[Client]","<b>Corporate</b> · Studio, Sunninghill","");
+const C=(key,art,ttl,kicker,meta,pill)=>`<a class="card" href="#" data-play="${key}"><div class="thumb"><div class="art ${art}"></div>${pill?`<span class="pill">${pill}</span>`:""}<span class="playdot">${ICON_PLAY}</span><span class="ttl"><small>${kicker}</small>${ttl}</span></div><div class="meta">${meta}</div></a>`;
+const cards=[C("work-nog-nie","art-castle","Nog Nie","Jan Mattys","<b>Music Video</b> · 2026","New"),C("work-krake","art-krake","Krake","Van West","<b>Music Video</b> · 2023"),C("work-vuur-en-vlam","art-fire","Vuur En Vlam","Van West","<b>Music Video</b> · 2022 · 370K+ views","370K+ views")];
 const ROWS={
- featured:{t:"Featured",sub:"Start here.",cards:[cVuur,cNog,cCorp,cKrake,G("[Your next project]")]},
- music:{t:"Music Videos",sub:"Music video production for South African artists.",link:["See all music videos","#music-videos"],cards:[cNog,cKrake,cVuur,G("[Music video 4]"),G("[Music video 5]")]},
- corporate:{t:"Corporate & Teleprompter",sub:"Look as established as you are.",link:["See corporate videos","#corporate"],cards:[cCorp,G("[CEO message]"),G("[Training video]"),G("[Explainer]")]},
- testimonials:{t:"Client Testimonials",sub:"Your customers, telling your story for you.",link:["See testimonial videos","#testimonial-videos"],cards:[1,2,3,4].map(i=>`<a class="card" href="#home" data-play="t${i}"><div class="thumb"><div class="art art-testimonial"></div><span class="pill">Video testimonial</span><span class="playdot">${ICON_PLAY}</span><span class="ttl"><small>[Client name]</small>[TESTIMONIAL ${i}]</span></div><div class="meta"><b>[Role]</b> · [Company]</div></a>`)},
- social:{t:"Social Content",sub:"Scroll-stopping content, every week.",link:["See social content","#social"],cards:[1,2,3,4,5,6,7].map(i=>`<a class="card vertical" href="#home" data-soon="Add your social clips here"><div class="thumb"><div class="art art-social" style="filter:hue-rotate(${i*14}deg)"></div><span class="playdot">${ICON_PLAY}</span><span class="ttl"><small>Reel</small>[Social clip ${i}]</span></div></a>`)},
- instagram:{t:"Latest from Instagram",sub:"Updates itself every time you post.",link:["Follow @b.2.visuals","https://www.instagram.com/b.2.visuals/"],cards:[1,2,3,4,5,6,7,8].map(i=>`<a class="card vertical" href="https://www.instagram.com/b.2.visuals/" target="_blank" rel="noopener"><div class="thumb"><div class="art ${["art-fire","art-krake","art-castle","art-studio"][i%4]}"></div><span class="ttl"><small>Instagram</small>Post ${i}</span></div></a>`)}
+ recent:{t:"Recent releases",sub:"A few of the music videos we've made. Press play.",cards},
+ musicwork:{t:"Music videos we've made",sub:"",cards},
+ instagram:{t:"Latest from Instagram",sub:"Updates itself every time we post.",link:["Follow @b.2.visuals","https://www.instagram.com/b.2.visuals/"],cards:[1,2,3,4,5,6,7,8].map(i=>`<a class="card vertical" href="https://www.instagram.com/b.2.visuals/" target="_blank" rel="noopener"><div class="thumb"><div class="art ${["art-fire","art-krake","art-castle","art-studio"][i%4]}"></div><span class="ttl"><small>Instagram</small>Post ${i}</span></div></a>`)}
 };
 let rid=0;
-function renderRow(el,key,data){
-  rid++;
-  const id="rh"+rid;
-  el.setAttribute("aria-labelledby",id);
-  const link=data.link?`<a class="see-all" href="${data.link[1]}" ${data.link[1].startsWith("http")?'target="_blank" rel="noopener"':"data-soon"}>${data.link[0]} ›</a>`:"";
+function renderRow(el,data){
+  rid++;const id="rh"+rid;el.setAttribute("aria-labelledby",id);el.removeAttribute("aria-label");
+  const link=data.link?`<a class="see-all" href="${data.link[1]}" target="_blank" rel="noopener">${data.link[0]} ›</a>`:"";
   el.innerHTML=`<div class="row-head wrap"><div><h2 id="${id}">${data.t}</h2>${data.sub?`<p>${data.sub}</p>`:""}</div>${link}</div>
   <button class="arrow prev" aria-label="Scroll ${data.t} left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg></button>
   <div class="track wrap">${data.cards.join("")}</div>
@@ -543,71 +661,51 @@ function renderRow(el,key,data){
   el.querySelector(".prev").onclick=()=>tr.scrollBy({left:-tr.clientWidth*.85,behavior:"smooth"});
   el.querySelector(".next").onclick=()=>tr.scrollBy({left:tr.clientWidth*.85,behavior:"smooth"});
 }
-document.querySelectorAll("#rows [data-row]").forEach(el=>renderRow(el,el.dataset.row,ROWS[el.dataset.row]));
+document.querySelectorAll("[data-row]").forEach(el=>renderRow(el,ROWS[el.dataset.row]));
+document.getElementById("miniCards").innerHTML=cards.join("");
 
-function showProject(key){
-  const d=P[key];
-  document.getElementById("pArt").className="art "+d.art;
-  document.getElementById("pCrumb").textContent=`${d.artist} — ${d.title}`;
-  document.getElementById("pArtist").textContent=`${d.artist} · ${d.type}`;
-  document.getElementById("pTitle").textContent=d.title;
-  document.getElementById("pTags").innerHTML=d.tags.map((t,i)=>`<span class="${/views/.test(t)?"hot":""}">${t}</span>`).join("");
-  document.getElementById("pSyn").textContent=d.syn;
-  document.getElementById("pStory").innerHTML=d.story;
-  document.getElementById("pCredits").innerHTML=d.credits.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join("");
-  document.getElementById("pGenre").innerHTML=d.genre.map(g=>`<span>${g}</span>`).join("");
-  document.getElementById("cta2").textContent=d.cta;
-  document.getElementById("pCtaText").textContent=d.ctaText;
-  document.getElementById("pPlay").dataset.play=key;
-  const others={"work-vuur-en-vlam":cVuur,"work-krake":cKrake,"work-nog-nie":cNog,"work-corporate":cCorp};
-  const more=Object.keys(others).filter(k=>k!==key).map(k=>others[k]);
-  renderRow(document.querySelector('[data-row="more"]'),"more",{t:"More Like This",sub:"",cards:[...more,G("[Your next project]")]});
-  document.title=`${d.artist} — ${d.title} | B2 Visuals`;
-}
 function route(){
   const h=location.hash.slice(1);
-  const isProj=!!P[h];
-  document.getElementById("view-home").hidden=isProj;
-  document.getElementById("view-project").hidden=!isProj;
-  document.getElementById("tabHome").classList.toggle("on",!isProj);
-  document.getElementById("tabProj").classList.toggle("on",isProj);
-  if(isProj){showProject(h);window.scrollTo(0,0)}
-  else{document.title="B2 Visuals Preview";if(h==="home"||h==="")window.scrollTo(0,0)}
+  const svc=h==="corporate";
+  document.getElementById("view-home").hidden=svc;
+  document.getElementById("view-service").hidden=!svc;
+  document.getElementById("tabHome").classList.toggle("on",!svc);
+  document.getElementById("tabSvc").classList.toggle("on",svc);
+  document.querySelectorAll('.nav-links a[href="#corporate"]').forEach(a=>svc?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  document.title=svc?"Corporate & Teleprompter Videos Johannesburg | B2 Visuals":"B2 Visuals Preview";
+  links.classList.remove("open");
+  if(h==="home"||h===""||svc)window.scrollTo(0,0);
   closeAll();
 }
-window.addEventListener("hashchange",route);
-
 const nav=document.getElementById("nav");
 const onScroll=()=>nav.classList.toggle("is-solid",window.scrollY>60);
 window.addEventListener("scroll",onScroll,{passive:true});onScroll();
 const menuBtn=document.getElementById("menuBtn"),links=document.getElementById("navLinks");
 menuBtn.onclick=()=>{const o=links.classList.toggle("open");menuBtn.setAttribute("aria-expanded",o);menuBtn.textContent=o?"Close":"Menu";nav.classList.add("is-solid")};
+window.addEventListener("hashchange",route);
 
 const toast=document.getElementById("toast");let tt;
 function say(msg){toast.textContent=msg;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toast.hidden=true,2600)}
 let lastFocus=null;
 function open(id){lastFocus=document.activeElement;const o=document.getElementById(id);o.hidden=false;o.querySelector("button,input,a")?.focus()}
-function closeAll(){document.querySelectorAll(".overlay").forEach(o=>o.hidden=true);if(lastFocus){lastFocus.focus?.();lastFocus=null}}
+function closeAll(){let was=false;document.querySelectorAll(".overlay").forEach(o=>{if(!o.hidden)was=true;o.hidden=true});if(was&&lastFocus){lastFocus.focus?.();}lastFocus=null}
 
 document.addEventListener("click",e=>{
   const soon=e.target.closest("[data-soon]");
-  if(soon){e.preventDefault();say(soon.dataset.soon||"That page is in the build guide. This preview shows the homepage and a project page.");links.classList.remove("open");return}
-  const sc=e.target.closest("[data-scroll]");
-  if(sc){e.preventDefault();links.classList.remove("open");if(location.hash.slice(1) in P){location.hash="home";setTimeout(()=>document.getElementById(sc.dataset.scroll).scrollIntoView(),60)}else document.getElementById(sc.dataset.scroll).scrollIntoView();return}
+  if(soon){e.preventDefault();say(soon.dataset.soon||"That page is in the build guide. This preview shows the homepage and the Corporate service page.");links.classList.remove("open");return}
   const pl=e.target.closest("[data-play]");
-  if(pl){e.preventDefault();const k=pl.dataset.play;const d=P[k];
-    document.getElementById("lbArt").className="art "+(d?d.art:k==="reel"?"art-reel":"art-testimonial");
+  if(pl){e.preventDefault();const k=pl.dataset.play;const d=V[k];
+    document.getElementById("lbArt").className="art "+(d?d.art:"art-reel");
     const a=document.getElementById("lbLink");
-    if(d&&d.yt.startsWith("http")){a.hidden=false;a.href=d.yt}else{a.hidden=true}
-    document.getElementById("lbText").textContent=k==="reel"?"Your showreel plays here in a lightbox, with sound. It only loads when someone presses Play, so the page stays fast.":d?"On the live site, the video plays right here in a lightbox. It only loads when someone presses Play, so your pages stay fast.":"Your client's video testimonial plays here.";
+    if(d){a.hidden=false;a.href=d.yt}else{a.hidden=true}
+    document.getElementById("lbText").textContent=k==="reel"?"Your showreel plays here in a lightbox, with sound. It only loads when someone presses play, so the page stays fast.":"On the live site, the video plays right here in a lightbox. It only loads when someone presses play, so your pages stay fast.";
     open("lightbox");return}
-  if(e.target.closest("[data-quote]")){e.preventDefault();open("quote");return}
+  if(e.target.closest("[data-quote]")){e.preventDefault();links.classList.remove("open");open("quote");return}
   if(e.target.closest("[data-close]")||e.target.classList.contains("overlay")){closeAll()}
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
 document.getElementById("qForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const f=e.target;
+  e.preventDefault();const f=e.target;
   const box=document.createElement("p");box.className="form-done full";
   box.textContent="Preview only: on the live site Fluent Forms emails this request to you, and the visitor sees \"Thanks! Ben will be in touch with your quote.\"";
   f.querySelector(".form-done")?.remove();f.appendChild(box);
