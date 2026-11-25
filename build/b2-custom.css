@@ -1,0 +1,248 @@
+/* =====================================================================
+   B2 VISUALS: ALL CUSTOM CSS
+   Paste everything into: Appearance → Customize → Additional CSS → Publish
+   (Hello Elementor still has the Customizer. If you can't find it, go to
+   yoursite.co.za/wp-admin/customize.php)
+
+   Class names are added in Elementor: select the widget/container →
+   Advanced tab → "CSS Classes" (type the name without the dot).
+   The full class map is in BUILD-GUIDE.md, part C.
+   ===================================================================== */
+
+/* ---------- 1. Brand tokens ---------- */
+:root{
+  --b2-navy-950:#050B18;
+  --b2-navy-900:#0A1A33;
+  --b2-navy-800:#10244A;
+  --b2-blue:#0E4A9E;
+  --b2-blue-glow:rgba(14,74,158,.55);
+  --b2-text:#F3F1EC;
+  --b2-muted:#A9B4C8;
+  --b2-line:rgba(243,241,236,.12);
+  --b2-yellow:#E6DA19;   /* sampled from logo */
+  --b2-gold:#D1AD2A;     /* sampled from logo */
+  --b2-rust:#A3472D;     /* sampled from logo */
+  --b2-red:#99282A;      /* sampled from logo */
+  --b2-grey:#9EA0A3;     /* "VISUALS" in logo */
+  --b2-grad-brand:linear-gradient(100deg,#E6DA19 0%,#D1AD2A 38%,#A3472D 78%,#99282A 100%);
+  --b2-grad-btn:linear-gradient(100deg,#E6DA19 0%,#D1AD2A 50%,#C0732C 100%);
+  --b2-radius:12px;
+  --b2-pill:999px;
+  --b2-gutter:max(16px,4vw);
+  --b2-gap:14px;
+}
+
+/* ---------- 2. Base ---------- */
+html{scroll-behavior:smooth}
+body{background:var(--b2-navy-950);color:var(--b2-text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.elementor-heading-title{text-wrap:balance}
+::selection{background:var(--b2-gold);color:var(--b2-navy-950)}
+a:focus-visible,button:focus-visible,.elementor-button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--b2-gold);outline-offset:3px;border-radius:6px}
+
+/* Full-width sections that line up with the rows */
+.b2-section{padding-left:var(--b2-gutter)!important;padding-right:var(--b2-gutter)!important}
+
+/* ---------- 3. Header: transparent over hero, solid navy on scroll ---------- */
+/* The tiny script in the header template adds .is-solid when you scroll */
+.ehf-header #masthead{position:fixed;top:0;left:0;right:0;z-index:999}
+.admin-bar.ehf-header #masthead{top:32px}
+@media (max-width:782px){.admin-bar.ehf-header #masthead{top:46px}}
+.b2-header{background:linear-gradient(180deg,rgba(5,11,24,.75),rgba(5,11,24,0));transition:background-color .35s ease,box-shadow .35s ease,background .35s ease}
+.b2-header.is-solid{background:rgba(10,26,51,.97);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+/* Pages that don't start with a hero: add class b2-no-hero to the first container */
+.b2-no-hero{padding-top:110px!important}
+/* Mobile menu panel from the "Navigation Menu" widget (Header & Footer Builder) */
+.b2-header .hfe-nav-menu__layout-horizontal .hfe-nav-menu > li > a{font-weight:700}
+.b2-header .hfe-nav-menu__toggle{color:var(--b2-text)}
+@media (max-width:1024px){
+  .b2-header nav.hfe-dropdown{background:var(--b2-navy-900)!important;border-radius:0 0 14px 14px}
+  .b2-header nav.hfe-dropdown a{color:var(--b2-text)!important;border-bottom:1px solid var(--b2-line)}
+}
+
+/* ---------- 4. Buttons ---------- */
+.elementor-button{border-radius:var(--b2-pill);font-weight:800;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+/* Primary (default) button = brand gradient. Overrides Site Settings in case the gradient isn't set there */
+.elementor-button:not(.b2-skip){background-image:var(--b2-grad-btn);color:var(--b2-navy-950)}
+.elementor-button:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(209,173,42,.35)}
+/* Secondary: see-through pill */
+.b2-btn-ghost .elementor-button{background:rgba(243,241,236,.14)!important;background-image:none!important;color:var(--b2-text)!important;backdrop-filter:blur(6px);box-shadow:none}
+.b2-btn-ghost .elementor-button:hover{background:rgba(243,241,236,.24)!important}
+/* Light: white pill (used for "Play" when it's a normal Button) */
+.b2-btn-light .elementor-button{background:var(--b2-text)!important;background-image:none!important;color:var(--b2-navy-950)!important}
+
+/* ---------- 5. "▶ Play" pill that opens a video lightbox ----------
+   Use a VIDEO widget (not a Button): Image Overlay ON + Lightbox ON,
+   Play Icon ON. Add class b2-play-btn. This turns it into a pill. */
+.b2-play-btn{width:auto!important;max-width:none!important}
+.b2-play-btn .elementor-wrapper,
+.b2-play-btn .elementor-open-lightbox{aspect-ratio:auto!important;padding:0!important;height:auto!important;background:none!important;overflow:visible!important;box-shadow:none!important}
+.b2-play-btn .elementor-custom-embed-image-overlay{position:relative!important;inset:auto!important;display:inline-flex!important;align-items:center;justify-content:center;gap:10px;height:52px;min-width:132px;padding:0 28px;border-radius:var(--b2-pill);background:var(--b2-text)!important;background-image:none!important;cursor:pointer;transition:transform .2s ease}
+.b2-play-btn .elementor-custom-embed-image-overlay:hover{transform:translateY(-2px);background:#fff!important}
+.b2-play-btn .elementor-custom-embed-image-overlay img{display:none!important}
+.b2-play-btn .elementor-custom-embed-play{position:static!important;transform:none!important;display:inline-flex;align-items:center;gap:10px;opacity:1!important}
+.b2-play-btn .elementor-custom-embed-play i,
+.b2-play-btn .elementor-custom-embed-play svg{font-size:15px!important;width:15px!important;height:15px!important;color:var(--b2-navy-950)!important;fill:var(--b2-navy-950)!important;opacity:1!important;text-shadow:none!important;filter:none!important}
+.b2-play-btn .elementor-custom-embed-play::after{content:"Play";font:800 17px/1 "Nunito",sans-serif;color:var(--b2-navy-950)}
+
+/* ---------- 6. Hero (featured title banner) ---------- */
+.b2-hero{position:relative;overflow:hidden;isolation:isolate}
+/* left + bottom fade into the navy page (Elementor's own overlay handles one gradient; this adds the second) */
+.b2-hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:
+  linear-gradient(90deg,rgba(5,11,24,.92) 0%,rgba(5,11,24,.55) 45%,rgba(5,11,24,0) 75%),
+  linear-gradient(0deg,#050B18 0%,rgba(5,11,24,.6) 22%,rgba(5,11,24,0) 50%)}
+.b2-hero > .e-con-inner,.b2-hero > .elementor-element{position:relative;z-index:2}
+.b2-hero .elementor-background-video-container{z-index:0}
+.b2-badge .elementor-heading-title{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--b2-gold)}
+.b2-badge .elementor-heading-title::before{content:"";width:22px;height:3px;border-radius:2px;background:var(--b2-grad-brand)}
+.b2-h1 .b2-kicker{display:block;font-size:clamp(15px,1.6vw,18px);font-weight:700;color:var(--b2-muted);letter-spacing:.02em;line-height:1.3;margin-bottom:10px}
+.b2-h1 em,.b2-grad-text{font-style:normal;background:var(--b2-grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+.b2-synopsis{max-width:600px}
+.b2-tags,.b2-tags p{font-size:14px;font-weight:700;color:var(--b2-muted);margin:0}
+.b2-tags strong{color:var(--b2-yellow);font-weight:800}
+
+/* ---------- 7. Swipe rows + cards ----------
+   Row = container with class b2-row (Direction: Row, Wrap: No wrap, Full width).
+   Card = container with class b2-card (HTML Tag: a, Link set, Full width), holding:
+     Image widget (class b2-thumb) → Heading (class b2-card-title) → Text (class b2-card-meta) */
+.b2-row{
+  --card-w:calc((100% - 3 * var(--b2-gap)) / 4.25);
+  --card-tall-w:calc((100% - 5 * var(--b2-gap)) / 6.3);
+  display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:var(--b2-gap)!important;
+  overflow-x:auto;overflow-y:visible;scroll-snap-type:x mandatory;scroll-padding-left:var(--b2-gutter);
+  padding:18px var(--b2-gutter) 26px!important;margin:-18px 0 -26px!important;
+  scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.b2-row::-webkit-scrollbar{display:none}
+@media (max-width:1024px){.b2-row{--card-w:calc((100% - var(--b2-gap)) / 2.3);--card-tall-w:calc((100% - 2 * var(--b2-gap)) / 3.3)}}
+@media (max-width:600px){.b2-row{--card-w:78%;--card-tall-w:44%}}   /* next card peeks in */
+
+.b2-row > .b2-card,
+.b2-row > .b2-video-card{flex:0 0 var(--card-w)!important;width:var(--card-w)!important;max-width:none!important;scroll-snap-align:start}
+.b2-row > .b2-card--tall{flex-basis:var(--card-tall-w)!important;width:var(--card-tall-w)!important}
+
+.b2-card{position:relative;display:grid!important;grid-template-columns:100%;gap:0!important;padding:0!important;text-decoration:none!important;color:var(--b2-text)!important;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1);z-index:1}
+.b2-card > .b2-thumb{grid-area:1/1;position:relative;margin:0!important;border-radius:var(--b2-radius);overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:box-shadow .3s}
+.b2-card > .b2-thumb img{display:block;width:100%!important;aspect-ratio:16/9;object-fit:cover;border-radius:var(--b2-radius)}
+.b2-card--tall > .b2-thumb img{aspect-ratio:4/5}
+.b2-card > .b2-thumb::after{content:"";position:absolute;inset:0;border-radius:var(--b2-radius);background:linear-gradient(0deg,rgba(5,11,24,.85) 0%,rgba(5,11,24,0) 55%);pointer-events:none}
+.b2-card > .b2-card-title{grid-area:1/1;align-self:end;z-index:2;margin:0!important;padding:0 12px 10px}
+.b2-card > .b2-card-title .elementor-heading-title{font-size:clamp(16px,1.6vw,22px);font-weight:900;line-height:1.05;color:var(--b2-text);text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.b2-card-title small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;opacity:.8;margin-bottom:3px}
+.b2-card > .b2-card-meta{grid-area:2/1;margin:0!important;padding-top:10px;font-size:14px;color:var(--b2-muted)}
+.b2-card > .b2-card-meta p{margin:0}
+.b2-card > .b2-card-meta strong{color:var(--b2-text)}
+.b2-card > .b2-card-pill{grid-area:1/1;align-self:start;justify-self:start;z-index:2;margin:10px!important}
+.b2-card-pill .elementor-heading-title{font-size:11px;font-weight:800;padding:4px 9px;border-radius:var(--b2-pill);background:rgba(5,11,24,.72);color:var(--b2-yellow)}
+
+@media (hover:hover) and (min-width:1025px){
+  .b2-card:hover{transform:scale(1.08);z-index:5}
+  .b2-row > .b2-card:first-child{transform-origin:left center}
+  .b2-row > .b2-card:last-child{transform-origin:right center}
+  .b2-card:hover > .b2-thumb{box-shadow:0 18px 44px rgba(0,0,0,.6),0 0 0 2px rgba(209,173,42,.6)}
+}
+
+/* Row arrows (added by the footer script, desktop only) */
+.b2-row-wrap{position:relative}
+.b2-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:8;width:44px;height:44px;border-radius:50%;border:0;background:rgba(5,11,24,.85);color:var(--b2-text);cursor:pointer;display:none;place-items:center;box-shadow:0 4px 16px rgba(0,0,0,.5);font-size:22px;line-height:1}
+.b2-arrow--prev{left:6px}.b2-arrow--next{right:6px}
+@media (hover:hover) and (min-width:1025px){.b2-row-wrap:hover .b2-arrow{display:grid}}
+
+/* Row heading + "See all" link */
+.b2-row-head{display:flex!important;flex-direction:row!important;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:14px}
+.b2-see-all a,.b2-see-all .elementor-heading-title a{color:var(--b2-gold)!important;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+.b2-see-all a:hover{color:var(--b2-yellow)!important}
+
+/* Video testimonial cards (VIDEO widget: Image Overlay + Lightbox ON) */
+.b2-video-card .elementor-wrapper,.b2-video-card .elementor-custom-embed-image-overlay{border-radius:var(--b2-radius);overflow:hidden}
+.b2-video-card .elementor-custom-embed-image-overlay{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+@media (hover:hover) and (min-width:1025px){.b2-video-card:hover .elementor-custom-embed-image-overlay{transform:scale(1.05);box-shadow:0 0 0 2px rgba(209,173,42,.6)}}
+
+/* ---------- 8. Instagram row (Smash Balloon free) ---------- */
+.b2-insta #sb_instagram{padding:0!important;width:100%!important;max-width:none!important}
+.b2-insta #sb_instagram #sbi_images{display:flex!important;flex-wrap:nowrap!important;gap:var(--b2-gap)!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--b2-gutter);
+  padding:18px var(--b2-gutter) 26px!important;margin:-18px 0 -26px!important;grid-template-columns:none!important;scrollbar-width:none;width:auto!important}
+.b2-insta #sb_instagram #sbi_images::-webkit-scrollbar{display:none}
+.b2-insta #sb_instagram .sbi_item{flex:0 0 calc((100% - 5 * var(--b2-gap)) / 6.3)!important;width:auto!important;max-width:none!important;padding:0!important;margin:0!important;scroll-snap-align:start;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+@media (max-width:1024px){.b2-insta #sb_instagram .sbi_item{flex-basis:calc((100% - 2 * var(--b2-gap)) / 3.3)!important}}
+@media (max-width:600px){.b2-insta #sb_instagram .sbi_item{flex-basis:44%!important}}
+.b2-insta #sb_instagram .sbi_photo_wrap{border-radius:var(--b2-radius);overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.b2-insta #sb_instagram .sbi_photo{display:block;aspect-ratio:4/5;height:auto!important;background-size:cover!important;background-position:center!important}
+.b2-insta #sb_instagram .sbi_photo img{width:100%;height:100%;object-fit:cover}
+@media (hover:hover) and (min-width:1025px){.b2-insta #sb_instagram .sbi_item:hover{transform:scale(1.06);z-index:5;position:relative}}
+.b2-insta #sb_instagram .sb_instagram_header,.b2-insta #sb_instagram #sbi_load{display:none!important}
+
+/* ---------- 9. Panels, steps, quotes, stat, credits ---------- */
+.b2-panel{position:relative;overflow:hidden;border-radius:16px;background:linear-gradient(160deg,var(--b2-navy-900),var(--b2-navy-950));border:1px solid var(--b2-line)}
+.b2-panel::after{content:"";position:absolute;width:340px;height:340px;right:-120px;top:-140px;border-radius:50%;background:radial-gradient(circle,var(--b2-blue-glow),transparent 70%);pointer-events:none}
+.b2-eyebrow .elementor-heading-title{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--b2-gold)}
+
+.b2-steps{counter-reset:b2step}
+.b2-step{counter-increment:b2step;border-radius:14px;background:rgba(16,36,74,.55);border:1px solid var(--b2-line)}
+.b2-step::before{content:counter(b2step);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:var(--b2-navy-950);background:var(--b2-grad-btn);flex:0 0 auto}
+
+.b2-quote{border-radius:14px;background:var(--b2-navy-900);border:1px solid var(--b2-line)}
+.b2-quote .elementor-testimonial-content::before{content:"\201C";display:block;font-size:46px;line-height:.6;font-weight:900;background:var(--b2-grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+.b2-quote .elementor-testimonial-image img{border:2px solid rgba(209,173,42,.5)}
+.b2-quote .elementor-testimonial-job{color:var(--b2-muted)!important}
+
+.b2-stat{border-radius:14px;background:rgba(16,36,74,.5);border:1px solid var(--b2-line)}
+.b2-stat-number .elementor-heading-title{font-weight:900;background:var(--b2-grad-brand);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+
+.b2-credits{border-radius:14px;background:var(--b2-navy-900);border:1px solid var(--b2-line)}
+.b2-credits dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:15px}
+.b2-credits dt{color:var(--b2-muted)}
+.b2-credits dd{margin:0;font-weight:700}
+
+.b2-chip .elementor-button{background:rgba(243,241,236,.08)!important;background-image:none!important;border:1px solid var(--b2-line);color:var(--b2-text)!important;font-weight:700;padding:9px 16px;font-size:15px;box-shadow:none}
+.b2-chip .elementor-button:hover{border-color:var(--b2-gold);color:var(--b2-yellow)!important}
+
+.b2-cta{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--b2-line);
+  background:radial-gradient(ellipse 60% 120% at 90% 10%,rgba(14,74,158,.8),transparent 60%),linear-gradient(140deg,var(--b2-navy-800),var(--b2-navy-950))}
+
+.b2-placeholder,.b2-placeholder p{color:var(--b2-gold)} /* temporary: highlights [TEXT TO FILL] while building */
+
+/* ---------- 10. FAQ (Accordion widget) ---------- */
+.b2-faq .elementor-accordion-item,.b2-faq details{border:1px solid var(--b2-line)!important;border-radius:12px;margin-bottom:10px;overflow:hidden;background:rgba(16,36,74,.35)}
+.b2-faq .elementor-tab-title,.b2-faq summary{font-weight:800;padding:18px 20px!important}
+.b2-faq .elementor-tab-content,.b2-faq .e-n-accordion-item > [role="region"]{border-top:1px solid var(--b2-line)!important;color:#D9DEE8}
+
+/* ---------- 11. Quote form (Fluent Forms) ---------- */
+.b2-form .fluentform .ff-el-input--label label{color:var(--b2-text);font-weight:700;font-size:14px}
+.b2-form .fluentform .ff-el-form-control{background:var(--b2-navy-950)!important;color:var(--b2-text)!important;border:1px solid rgba(243,241,236,.2)!important;border-radius:10px!important;padding:12px 14px!important;font-size:16px!important}
+.b2-form .fluentform .ff-el-form-control:focus{border-color:var(--b2-gold)!important;box-shadow:0 0 0 3px rgba(209,173,42,.25)!important;outline:none}
+.b2-form .fluentform .ff-el-form-control::placeholder{color:#7D889E}
+.b2-form .fluentform select.ff-el-form-control option{background:var(--b2-navy-950)}
+.b2-form .fluentform .ff-el-form-check-label{color:var(--b2-text)}
+.b2-form .fluentform input[type=radio],.b2-form .fluentform input[type=checkbox]{accent-color:var(--b2-gold)}
+.b2-form .fluentform .ff-btn-submit{background:var(--b2-grad-btn)!important;color:var(--b2-navy-950)!important;border:0!important;border-radius:var(--b2-pill)!important;padding:14px 32px!important;font-weight:800!important;font-size:17px!important}
+.b2-form .fluentform .ff-message-success{background:rgba(37,211,102,.12);border:1px solid rgba(37,211,102,.4);color:var(--b2-text);border-radius:10px}
+.b2-form .fluentform .error{color:#FF8A80}
+
+/* ---------- 12. Footer ---------- */
+.b2-footer{background:var(--b2-navy-900);border-top:1px solid var(--b2-line);color:var(--b2-muted)}
+.b2-footer a{color:var(--b2-muted);text-decoration:none}
+.b2-footer a:hover{color:var(--b2-yellow)}
+.b2-photo-link a{color:var(--b2-gold)!important;font-weight:800}
+
+/* ---------- 13. Floating WhatsApp button ----------
+   Button widget in the footer template, class b2-whatsapp,
+   icon = Font Awesome "whatsapp" (brands), text "Chat on WhatsApp" */
+.b2-whatsapp{position:fixed!important;z-index:998;right:max(18px,calc(env(safe-area-inset-right,0px) + 12px));bottom:max(18px,calc(env(safe-area-inset-bottom,0px) + 12px));width:auto!important;margin:0!important}
+.b2-whatsapp .elementor-button{width:58px;height:58px;padding:0!important;border-radius:50%!important;background:#25D366!important;background-image:none!important;color:#fff!important;display:grid!important;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.b2-whatsapp .elementor-button:hover{transform:scale(1.08)}
+.b2-whatsapp .elementor-button-icon{margin:0!important;font-size:30px}
+.b2-whatsapp .elementor-button-icon svg{width:30px;height:30px;fill:#fff}
+.b2-whatsapp .elementor-button-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap} /* hidden visually, read by screen readers */
+
+/* ---------- 14. Gentle fade-in (only when motion is OK) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .b2-fade{animation:b2fade .6s ease both}
+  @keyframes b2fade{from{opacity:.001;transform:translateY(12px)}to{opacity:1;transform:none}}
+}
+
+/* ---------- 15. Respect reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .b2-card:hover,.b2-insta #sb_instagram .sbi_item:hover{transform:none!important}
+  .b2-hero .elementor-background-video-container{display:none} /* shows the poster image instead of moving video */
+}

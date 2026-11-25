@@ -1,0 +1,36 @@
+<!-- =====================================================================
+     B2 VISUALS: TWO SMALL SCRIPTS (free, no plugin)
+     ===================================================================== -->
+
+<!-- 1) HEADER SCROLL SCRIPT
+     Where: Header template → drag an "HTML" widget anywhere inside the
+     header container (it's invisible). Paste this. -->
+<script>
+(function(){
+  var h=document.querySelector('.b2-header');
+  if(!h) return;
+  function f(){ h.classList.toggle('is-solid', window.scrollY > 60); }
+  f(); window.addEventListener('scroll', f, {passive:true});
+})();
+</script>
+
+
+<!-- 2) ROW ARROWS SCRIPT (desktop mouse users can click through rows)
+     Where: Footer template → drag an "HTML" widget anywhere inside the
+     footer. Paste this. Phones just swipe; arrows only show on desktop hover. -->
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('.b2-row, .b2-insta #sbi_images').forEach(function(row){
+    var wrap=row.parentElement; if(!wrap || wrap.querySelector(':scope > .b2-arrow')) return;
+    wrap.classList.add('b2-row-wrap');
+    [['prev','‹',-1],['next','›',1]].forEach(function(a){
+      var b=document.createElement('button');
+      b.type='button'; b.className='b2-arrow b2-arrow--'+a[0];
+      b.setAttribute('aria-label', a[0]==='prev'?'Scroll left':'Scroll right');
+      b.textContent=a[1];
+      b.addEventListener('click',function(){ row.scrollBy({left:a[2]*row.clientWidth*0.85,behavior:'smooth'}); });
+      wrap.appendChild(b);
+    });
+  });
+});
+</script>
