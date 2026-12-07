@@ -17,6 +17,7 @@ SRC_CSS = os.path.join(ROOT, "build", "site-src")
 YEAR = "2026"
 INSTAGRAM = "https://www.instagram.com/b.2.visuals/"
 SEO_BY_SLUG = {slug: (t, d) for _, slug, t, d, _ in SEO}
+MORE_WORK = ["eWrp0pjNwAk", "YMtlc2fUCtI", "kYjCuONyn2g"]  # titles to be added
 AREAS = ["Johannesburg", "Sandton", "Randburg", "Roodepoort", "Krugersdorp", "Midrand", "Pretoria"]
 
 e = html.escape
@@ -241,6 +242,26 @@ SVC = {
           ("Hand over", "Your team gets the plan, the space and the know-how.")],
    related=[("podcast", "Building a podcast studio? See podcasts &amp; interviews."), ("training", "Building a training platform? See training videos &amp; LMS.")],
    cta="Want a plan before you film?"),
+ "photo": dict(nav="Photography &amp; Design", card_tag="Brand", img="service-photo-design", hero="service-photo-design",
+   card="Headshots, team, event and product photos, plus logos, social graphics and presentations.", more="Photography &amp; design",
+   kicker="Photography and design in Johannesburg", h1="Every picture <em>on brand.</em>",
+   synopsis="Corporate headshots, team photos, event and product photography, and design for logos, brand identities, social media, presentations and marketing material. Shot and designed by the same team that makes your videos.",
+   tags=["Headshots", "Events", "Products", "Brand design"],
+   what_h="Do you offer photography as well as video?", what="Yes. Our team photographs corporate headshots, team photos, events, products and brand campaigns, and can do it on the same day as a video shoot so your photos and videos match.",
+   makes=[("Corporate headshots &amp; team photos", "At your office or in a studio."),
+          ("Event photography", "Conferences, launches and corporate functions."),
+          ("Product &amp; brand photography", "For your website, catalogue and social media."),
+          ("Graphic design", "Logos, brand identities, social graphics, presentations and brochures.")],
+   why=[("shield", "One consistent look", "Your videos, photos and design all match."),
+        ("clock", "One shoot day", "Photos and video can be captured on the same day."),
+        ("share", "Ready for everywhere", "Sized for your website, LinkedIn, social media and print."),
+        ("team", "One team", "No juggling a photographer, a designer and a video crew.")],
+   steps=[("Share your brief", "Tell us what you need photographed or designed."),
+          ("Plan", "We plan the shoot or the design work with you."),
+          ("Shoot and design", "Our team photographs and designs."),
+          ("Delivery", "You get finished photos and designs in the formats you need.")],
+   related=[("corporate", "Need video too? See corporate &amp; teleprompter videos."), ("social", "Need content every week? See social media content.")],
+   cta="Need photos or design that match your video?"),
  "music": dict(nav="Music Videos", card_tag="For artists", img="service-music", hero="service-music",
    card="Music videos made for YouTube, Instagram and TikTok, with vertical versions for social.", more="Music videos",
    kicker="Music video production in South Africa", h1="Make your release <em>feel big.</em>",
@@ -262,7 +283,7 @@ SVC = {
    related=[("social", "Need teasers and clips? See social media content.")],
    cta="Got a song that deserves a video?"),
 }
-ORDER = ["corporate", "podcast", "events", "training", "testimonial", "social", "strategy", "music"]
+ORDER = ["corporate", "podcast", "events", "training", "testimonial", "social", "strategy", "photo", "music"]
 
 # ------------------------------------------------------------------ shell
 def head(R, title, desc, path, extra_ld="", og_img="hero-corporate-crew"):
@@ -338,13 +359,13 @@ def footer(R, lw, lh):
     <div class="f-grid">
       <div>
         <img src="{R}images/b2-visuals-logo.png" alt="B2 Visuals" width="{lw}" height="{lh}" loading="lazy" style="height:60px;width:auto">
-        <div class="nap"><b>B2 Visuals</b><span>Video production company</span><span>Johannesburg, Gauteng, South Africa</span><a href="{mailto()}">{EMAIL}</a></div>
+        <div class="nap"><b>B2 Visuals</b><span>Video, photography and design</span><span>Johannesburg, Gauteng, South Africa</span><a href="{mailto()}">{EMAIL}</a></div>
       </div>
       <div><h2>Services</h2><ul>{svcs}</ul></div>
       <div><h2>Company</h2><ul><li><a href="{R}about/">About us</a></li><li><a href="{R}contact/">Contact</a></li><li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></li><li><a href="{R}privacy-policy/">Privacy policy</a></li></ul></div>
       <div><h2>Areas we film</h2><ul><li>Johannesburg · Sandton · Randburg</li><li>Roodepoort · Krugersdorp</li><li>Midrand · Pretoria</li><li>Anywhere in South Africa</li></ul></div>
     </div>
-    <div class="f-bottom"><span>© {YEAR} B2 Visuals. All rights reserved.</span><span>Video production in Johannesburg and across South Africa</span></div>
+    <div class="f-bottom"><span>© {YEAR} B2 Visuals. All rights reserved.</span><span>Video, photography and design in Johannesburg and across South Africa</span></div>
   </div>
 </footer>
 </body>
@@ -370,6 +391,12 @@ def yt_card(p, slug, R):
             f'<span class="ttl"><small>{e(p["artist"])} · {p["year"]}</small>{e(p["name"].split(" – ")[1].replace(" (Official Music Video)", ""))}</span>'
             f'<span class="playdot">{PLAY}</span></span></button>')
 
+def more_card(vid):
+    return (f'<button class="card yt" type="button" data-yt="{vid}" aria-label="Play video">'
+            f'<span class="thumb"><img src="https://i.ytimg.com/vi/{vid}/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async">'
+            f'<span class="ttl"><small>B2 Visuals</small>More of our work</span>'
+            f'<span class="playdot">{PLAY}</span></span></button>')
+
 # ------------------------------------------------------------------ pages
 def home(lw, lh):
     R = ""
@@ -377,26 +404,27 @@ def home(lw, lh):
     business = {
         "@context": "https://schema.org", "@type": ["LocalBusiness", "ProfessionalService"], "@id": ORG_ID,
         "name": "B2 Visuals", "alternateName": "b² Visuals",
-        "description": "B2 Visuals is a video production company in Johannesburg, South Africa. Its team produces corporate and teleprompter videos, video podcasts and interviews, event and corporate function videos, training videos, testimonial videos, social media content and music videos, and advises businesses on video strategy, marketing campaigns, in-house studio builds and learning management systems (LMS).",
+        "description": "B2 Visuals is a video production, photography and design company in Johannesburg, South Africa. Its team produces corporate and teleprompter videos, video podcasts and interviews, event and corporate function videos, training videos, testimonial videos, social media content, music videos, photography and graphic design, and advises businesses on video strategy, marketing campaigns, in-house studio builds and learning management systems (LMS).",
         "url": DOMAIN + "/", "logo": DOMAIN + "/images/b2-visuals-logo-full.png", "image": DOMAIN + "/images/hero-corporate-crew-1280.webp",
         "email": EMAIL,
         "address": {"@type": "PostalAddress", "addressLocality": "Johannesburg", "addressRegion": "Gauteng", "addressCountry": "ZA"},
         "areaServed": area_served,
         "founder": {"@type": "Person", "@id": DOMAIN + "/about/#ben", "name": "Ben Badenhorst", "jobTitle": "Founder and director", "url": DOMAIN + "/about/"},
-        "knowsAbout": ["Corporate video production", "Teleprompter video production", "Video podcast production", "Event videography", "Training and e-learning video", "Learning management systems", "Studio design and build", "Video marketing strategy", "Testimonial video production", "Social media content creation", "Music video production", "Afrikaans music videos"],
+        "knowsAbout": ["Corporate video production", "Teleprompter video production", "Video podcast production", "Event videography", "Training and e-learning video", "Learning management systems", "Studio design and build", "Video marketing strategy", "Testimonial video production", "Social media content creation", "Music video production", "Afrikaans music videos", "Corporate photography", "Event photography", "Product photography", "Graphic design", "Brand identity design"],
         "makesOffer": [{"@type": "Offer", "itemOffered": {"@id": f"{DOMAIN}/{SERVICES[k]['slug']}/#service"}} for k in ORDER],
         "sameAs": [INSTAGRAM]}
     website = {"@context": "https://schema.org", "@type": "WebSite", "@id": DOMAIN + "/#website", "url": DOMAIN + "/", "name": "B2 Visuals", "publisher": {"@id": ORG_ID}, "inLanguage": "en-ZA"}
     cards = "".join(svc_card(R, k, k == "corporate") for k in ORDER)
     minis = "".join(yt_card(p, s, R) for s, p in PROJECTS.items())
+    more_cards = "".join(more_card(v) for v in MORE_WORK)
     body = f'''<section class="hero" aria-label="Introduction">
   <div class="hero-media" aria-hidden="true">{img("hero-corporate-crew", "", R, sizes="100vw", eager=True)}</div>
   <div class="hero-fade" aria-hidden="true"></div>
   <div class="hero-content wrap">
-    <span class="badge">Video production company</span>
-    <h1><span class="h1-kicker">Corporate video production in Johannesburg</span><span class="h1-title">Look as established <em>as you are.</em></span></h1>
-    <p class="synopsis">A full production team for businesses and brands: corporate videos, podcasts, events, training platforms and social content, plus the advice to make it all work. In a studio or at your premises, anywhere in South Africa.</p>
-    <p class="tags"><span>Corporate</span><span>Podcasts</span><span>Events</span><span>Training &amp; LMS</span><span>Strategy &amp; Studios</span></p>
+    <span class="badge">Video, photo &amp; design</span>
+    <h1><span class="h1-kicker">Video production, photography and design in Johannesburg</span><span class="h1-title">Look as established <em>as you are.</em></span></h1>
+    <p class="synopsis">A full creative team for businesses and brands: video, photography and design. Corporate videos, podcasts, events, training platforms, social content and brand design, plus the advice to make it all work. In a studio or at your premises, anywhere in South Africa.</p>
+    <p class="tags"><span>Video</span><span>Photography</span><span>Design</span><span>Training &amp; LMS</span><span>Strategy &amp; Studios</span></p>
     <div class="hero-ctas">
       <a class="btn btn-primary" href="{mailto("Video project enquiry")}">{icon("mail")}Email us</a>
       <a class="btn btn-ghost" href="#services">See what we do</a>
@@ -406,12 +434,18 @@ def home(lw, lh):
 
 <main id="main">
   <div class="wrap">
-    <div class="trust"><span>The right crew for every job</span><span>Advice as well as production</span><span>Anywhere in South Africa</span></div>
+    <div class="trust"><span>The right crew for every job</span><span>Video, photo and design under one roof</span><span>Anywhere in South Africa</span></div>
   </div>
 
   <section class="wrap" id="services" aria-labelledby="svcH">
-    <div class="sec-head"><h2 id="svcH">What we do</h2><p>Production, advice and platforms. We put together the right team for each job.</p></div>
+    <div class="sec-head"><h2 id="svcH">What we do</h2><p>Video, photography, design, advice and platforms. We put together the right team for each job.</p></div>
     <div class="svc-grid">{cards}</div>
+  </section>
+
+  <section class="wrap" aria-labelledby="workH">
+    <div class="sec-head"><h2 id="workH">Some of our work</h2><p>Music videos and productions for artists and brands, and many more.</p></div>
+    <div class="mini work">{minis}{more_cards}</div>
+    <p class="links-line" style="margin-top:16px">And many more. See more on <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a>, or <a href="{mailto("Request for examples")}">email us</a> for examples close to your project.</p>
   </section>
 
   <section class="wrap" aria-labelledby="outH">
@@ -475,8 +509,8 @@ def home(lw, lh):
   <section class="wrap" aria-labelledby="areasH">
     <div class="about-strip" style="grid-template-columns:1fr">
       <div>
-        <h2 id="areasH" style="font-size:clamp(22px,2.4vw,30px);margin-bottom:10px">Video production in Johannesburg and across South Africa</h2>
-        <p><b>B2 Visuals</b> is a video production company in Johannesburg. Our team works across Gauteng and travels anywhere in South Africa: to your office, on location, or to a studio in the city that suits you. <a href="about/">About us</a></p>
+        <h2 id="areasH" style="font-size:clamp(22px,2.4vw,30px);margin-bottom:10px">Video, photo and design in Johannesburg and across South Africa</h2>
+        <p><b>B2 Visuals</b> is a video production, photography and design company in Johannesburg. Our team works across Gauteng and travels anywhere in South Africa: to your office, on location, or to a studio in the city that suits you. <a href="about/">About us</a></p>
         <div class="areas">{"".join(f"<span>{a}</span>" for a in AREAS)}<span class="all">Anywhere in South Africa</span></div>
       </div>
     </div>
@@ -503,7 +537,7 @@ def service_page(k, lw, lh):
         work = f'''<section class="wrap" aria-labelledby="wk">
     <div class="sec-head"><h2 id="wk">Selected music videos</h2><p>Press play to watch here, or find them on YouTube.</p></div>
     <div class="mini">{cards}</div>
-    <div class="credits-list"><p><b>Van West – Vuur En Vlam</b> (2022). Directed by Jannes Erasmus; cinematography and edit by Ben Badenhorst. 370,000+ YouTube views.</p><p><b>Van West – Krake</b> (2023). Directed by Ben Badenhorst.</p><p><b>Jan Mattys – Nog Nie</b> (2026). Filmed and edited by B2 Visuals at Greensleeves Medieval Kingdom.</p></div>
+    <div class="credits-list"><p>And many more. See more on <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a>.</p><p><b>Van West – Vuur En Vlam</b> (2022). Directed by Jannes Erasmus; cinematography and edit by Ben Badenhorst. 370,000+ YouTube views.</p><p><b>Van West – Krake</b> (2023). Directed by Ben Badenhorst.</p><p><b>Jan Mattys – Nog Nie</b> (2026). Filmed and edited by B2 Visuals at Greensleeves Medieval Kingdom.</p></div>
   </section>'''
     related = " ".join(re.sub(r"See (.+)\.$", lambda m: f'See <a href="{R}{SERVICES[rk]["slug"]}/">{m.group(1)}</a>.', txt)
                        if "See " in txt else txt for rk, txt in s["related"])
@@ -557,8 +591,8 @@ def about(lw, lh):
   <div class="hero-content wrap">
     {breadcrumb(R, "About")}
     <span class="badge">About us</span>
-    <h1 class="svc-h1"><span class="h1-kicker">Video production team in Johannesburg</span><span class="h1-title">A production team <em>that also advises.</em></span></h1>
-    <p class="synopsis">B2 Visuals is a video production company in Johannesburg, working with businesses, brands and artists across South Africa.</p>
+    <h1 class="svc-h1"><span class="h1-kicker">Video, photography and design team in Johannesburg</span><span class="h1-title">A creative team <em>that also advises.</em></span></h1>
+    <p class="synopsis">B2 Visuals is a video production, photography and design company in Johannesburg, working with businesses, brands and artists across South Africa.</p>
   </div>
 </section>
 <main id="main">
@@ -567,7 +601,7 @@ def about(lw, lh):
       <div class="story">
         <h2 id="ab1">Who we are</h2>
         <p>B2 Visuals was founded by director Ben Badenhorst. Today we work as a production company: for each project we put together the right team of directors, camera crew, sound, editors and producers, sized to the job.</p>
-        <p>Most of our work is for businesses: corporate and teleprompter videos, podcasts and interviews, events and corporate functions, training videos and full learning platforms, testimonial videos and social media content. We also advise on video strategy and marketing campaigns, and help businesses build their own studios.</p>
+        <p>Most of our work is for businesses: corporate and teleprompter videos, podcasts and interviews, events and corporate functions, training videos and full learning platforms, testimonial videos and social media content, plus photography and design. We also advise on video strategy and marketing campaigns, and help businesses build their own studios.</p>
         <p>We still make music videos for South African artists, in Afrikaans and English. Our work for Van West has passed 370,000 views on YouTube.</p>
       </div>
       <div class="panel">

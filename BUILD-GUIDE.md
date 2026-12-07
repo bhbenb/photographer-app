@@ -1076,7 +1076,7 @@ A: Email us at info@b2visuals.co.za with what you need, where, and when. Every j
 A: Every project is quoted on its own, because every job is different. Location, studio, crew size, travel and editing all shape the price.
 
 **Q: Do you only make videos?**  
-A: No. Besides video production, we advise on video strategy and marketing campaigns, help businesses build in-house studios, and build training platforms (LMS) with the videos to go in them.
+A: No. Besides video production, we offer photography and design, advise on video strategy and marketing campaigns, help businesses build in-house studios, and build training platforms (LMS) with the videos to go in them.
 
 **Q: Do you travel outside Johannesburg?**  
 A: Yes. B2 Visuals is based in Johannesburg and works anywhere in South Africa, including Pretoria, Midrand, Sandton, Randburg, Roodepoort and Krugersdorp.
@@ -1095,7 +1095,7 @@ Set these in the Rank Math panel (Elementor: top bar Rank Math icon; or in WordP
 
 | Page | Slug / URL | SEO title (chars) | Meta description (chars) | Focus keyword |
 |---|---|---|---|---|
-| Home | `/` | Video Production Company Johannesburg | B2 Visuals (50) | Corporate videos, podcasts, events, training platforms and social content, plus strategy and studio builds. Johannesburg-based, working across SA. (146) | video production company Johannesburg |
+| Home | `/` | Video, Photo & Design Company Johannesburg | B2 Visuals (55) | Video production, photography and design in Johannesburg: corporate video, podcasts, events, training platforms, social content and brand design. (145) | video production company Johannesburg |
 | Corporate & Teleprompter | `/corporate-teleprompter-videos/` | Corporate & Teleprompter Videos Johannesburg | B2 Visuals (57) | Corporate video production in Johannesburg: CEO messages, training and explainer videos, filmed with a teleprompter so your people can speak naturally. (151) | corporate video production Johannesburg |
 | Podcasts & Interviews | `/podcasts-interviews/` | Podcast & Interview Production Johannesburg | B2 Visuals (56) | Video podcast and interview production in Johannesburg. We help plan, film and edit your show, with short clips for social media. (129) | podcast production Johannesburg |
 | Events & Corporate Functions | `/events-corporate-functions/` | Corporate Event Videography Johannesburg | B2 Visuals (53) | Corporate functions, conferences, launches and award evenings filmed by our team: highlights videos, full recordings, interviews and social clips. (146) | corporate event videography Johannesburg |
@@ -1103,6 +1103,7 @@ Set these in the Rank Math panel (Elementor: top bar Rank Math icon; or in WordP
 | Testimonial Videos | `/testimonial-videos/` | Testimonial Video Production Johannesburg | B2 Visuals (54) | Client testimonial videos for your website, ads and social media. Real customers telling their story, filmed in Johannesburg and across South Africa. (149) | testimonial video production |
 | Social Media Content | `/social-media-content/` | Social Media Content Creation Johannesburg | B2 Visuals (55) | Short videos for Instagram, TikTok, LinkedIn and Shorts, planned, filmed and edited by our team. Social media content creation in Johannesburg. (143) | social media content creation Johannesburg |
 | Strategy & Studio Builds | `/strategy-studio-builds/` | Video Strategy & Studio Builds | B2 Visuals (43) | Advice on video strategy and marketing campaigns, and help to plan, design and set up your own in-house studio. B2 Visuals, Johannesburg. (137) | video marketing strategy and studio build |
+| Photography & Design | `/photography-design/` | Photography & Design Johannesburg | B2 Visuals (46) | Corporate headshots, event and product photography, plus logos, brand identities, social graphics and presentations. B2 Visuals, Johannesburg. (142) | corporate photography and design Johannesburg |
 | Music Videos | `/music-videos/` | Music Video Production South Africa | B2 Visuals (48) | Music videos for South African artists, made for YouTube, Instagram and TikTok. Afrikaans and English, filmed anywhere in SA by our team. (137) | music video production South Africa |
 | About | `/about/` | About B2 Visuals | Video Production Team Johannesburg (53) | Meet the B2 Visuals team: a Johannesburg video production company founded by director Ben Badenhorst, working with businesses and artists across SA. (148) | video production team Johannesburg |
 | Contact | `/contact/` | Get a Video Quote | B2 Visuals Johannesburg (43) | Request a quote for corporate video, podcasts, events, training platforms, studio builds, social content or music videos. Johannesburg, working across SA. (154) | video production quote |

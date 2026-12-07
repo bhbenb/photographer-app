@@ -366,6 +366,11 @@ footer h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var
   .trust{margin-top:0}
   .hero-fade{background:linear-gradient(0deg,var(--navy-950) 0%,rgba(5,11,24,.82) 45%,rgba(5,11,24,.55) 100%)}
 }
+.svc-grid{grid-template-columns:repeat(3,1fr)}
+@media (max-width:1000px){.svc-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.svc-grid{grid-template-columns:1fr}}
+.mini.work{grid-template-columns:repeat(3,1fr)}
+@media (max-width:600px){.mini.work{grid-template-columns:1fr 1fr}.mini.work .card:last-child{display:block}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .card:hover{transform:none!important}
