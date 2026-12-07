@@ -1,0 +1,25 @@
+# B2 Visuals robots.txt
+# Paste into: Rank Math → General Settings → Edit robots.txt
+# Replace b2visuals.co.za with your domain.
+
+# Search engines and AI assistants: welcome
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot
+User-agent: Applebot-Extended
+Allow: /
+
+# Everyone else
+User-agent: *
+Allow: /
+
+Sitemap: https://b2visuals.co.za/sitemap.xml

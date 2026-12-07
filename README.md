@@ -1,5 +1,12 @@
 # B2 Visuals website
 
+## Ready-to-upload website (start here)
+
+**`website.zip`** is the finished site: plain HTML, no WordPress needed. Upload it to `public_html` in cPanel and extract it. See **[UPLOAD-GUIDE.md](UPLOAD-GUIDE.md)**.
+It's built from `build/tools/build_site.py`, `build/tools/content.py` and `build/site-src/`.
+
+The WordPress/Elementor build guide below is still here if you ever want to move to WordPress.
+
 Streaming-style WordPress site for B2 Visuals (Johannesburg video production), built with Hello Elementor + free Elementor and 5 free plugins.
 
 - **Start here:** [`BUILD-GUIDE.md`](BUILD-GUIDE.md): install list, Rank Math setup, Elementor Site Settings, class map, page-by-page build with all copy, SEO table, schema, robots.txt, llms.txt

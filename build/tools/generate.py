@@ -2,7 +2,7 @@
 and fills {{FAQ:key}} markers in BUILD-GUIDE.template.md -> BUILD-GUIDE.md."""
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from content import DOMAIN, ORG_ID, FAQS, SERVICES, PROJECTS, SEO
+from content import DOMAIN, EMAIL, ORG_ID, FAQS, SERVICES, PROJECTS, SEO
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(ROOT, "build", "schema")
@@ -30,8 +30,7 @@ business = {
  "url": DOMAIN + "/",
  "logo": DOMAIN + "/wp-content/uploads/b2-visuals-logo.png",
  "image": DOMAIN + "/wp-content/uploads/b2-visuals-showreel-poster.webp",
- "telephone": "[PHONE, e.g. +27 82 123 4567]",
- "email": "[EMAIL]",
+ "email": EMAIL,
  "address": {"@type": "PostalAddress", "addressLocality": "Johannesburg", "addressRegion": "Gauteng", "addressCountry": "ZA"},
  "areaServed": area_served,
  "founder": {"@type": "Person", "@id": DOMAIN + "/about/#ben", "name": "Ben Badenhorst", "jobTitle": "Founder and director", "url": DOMAIN + "/about/"},

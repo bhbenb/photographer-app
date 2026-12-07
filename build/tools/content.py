@@ -4,7 +4,8 @@ Run: python3 build/tools/generate.py
 Copy rules: write as a team ("we"), never as one person. Make no promises
 about timings, results or prices: every job is different."""
 
-DOMAIN = "https://YOURDOMAIN.co.za"
+DOMAIN = "https://b2visuals.co.za"
+EMAIL = "info@b2visuals.co.za"
 ORG_ID = DOMAIN + "/#organization"
 
 FAQS = {
@@ -92,13 +93,13 @@ FAQS = {
   ("Do you travel outside Johannesburg?",
    "Yes. B2 Visuals is based in Johannesburg and films anywhere in South Africa. Travel is part of your quote."),
   ("Can you book a studio for us?",
-   "Yes. If your video needs a studio, we can arrange one in the city that suits you. Not sure if you need one? Choose \"Not sure\" on the quote form and we'll advise you."),
+   "Yes. If your video needs a studio, we can arrange one in the city that suits you. Not sure if you need one? Just say so in your email and we'll advise you."),
   ("Do you make Afrikaans music videos?",
    "Yes. Afrikaans music videos are a big part of our work, including Van West's \"Vuur En Vlam\", which has passed 370,000 views on YouTube. We film for artists in any language and any genre."),
  ],
  "general": [
   ("How do I get a quote?",
-   "Fill in the quote form on this page or send us a WhatsApp message with what you need, where, and when. Every job is different, so we'll ask a few questions and then send a quote for your project."),
+   "Email us at info@b2visuals.co.za with what you need, where, and when. Every job is different, so we'll ask a few questions and then send a quote for your project."),
   ("How much does a video cost?",
    "Every project is quoted on its own, because every job is different. Location, studio, crew size, travel and editing all shape the price."),
   ("Do you only make videos?",

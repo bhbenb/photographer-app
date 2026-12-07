@@ -580,7 +580,7 @@ A: It depends on the idea and the shoot. Tell us your release date when you ask 
 A: Yes. B2 Visuals is based in Johannesburg and films anywhere in South Africa. Travel is part of your quote.
 
 **Q: Can you book a studio for us?**  
-A: Yes. If your video needs a studio, we can arrange one in the city that suits you. Not sure if you need one? Choose "Not sure" on the quote form and we'll advise you.
+A: Yes. If your video needs a studio, we can arrange one in the city that suits you. Not sure if you need one? Just say so in your email and we'll advise you.
 
 **Q: Do you make Afrikaans music videos?**  
 A: Yes. Afrikaans music videos are a big part of our work, including Van West's "Vuur En Vlam", which has passed 370,000 views on YouTube. We film for artists in any language and any genre.
@@ -1070,7 +1070,7 @@ Page build:
 - **FAQ** — H2 `Questions before you book` + Accordion `b2-faq` (H3 titles, FAQ Schema switch OFF):
 
 **Q: How do I get a quote?**  
-A: Fill in the quote form on this page or send us a WhatsApp message with what you need, where, and when. Every job is different, so we'll ask a few questions and then send a quote for your project.
+A: Email us at info@b2visuals.co.za with what you need, where, and when. Every job is different, so we'll ask a few questions and then send a quote for your project.
 
 **Q: How much does a video cost?**  
 A: Every project is quoted on its own, because every job is different. Location, studio, crew size, travel and editing all shape the price.
